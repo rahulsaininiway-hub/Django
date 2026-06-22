@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMOC Teaching Coaching | Courses</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Baloo+2:wght@400;600;800&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --saffron: #FF6B1A; --deep: #1A0A2E; --purple: #4B1FA8;
+      --gold: #FFB830; --sky: #E8F4FF; --white: #FFFFFF;
+      --text: #2D1B5E; --muted: #7B6A9A; --card-bg: #F7F3FF;
+      --shadow: 0 8px 32px rgba(75,31,168,0.13);
+    }
+
+    html, body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px; height: 68px;
+      background: rgba(255,255,255,0.96); border-bottom: 2px solid #FFB83022;
+      box-shadow: 0 2px 20px rgba(75,31,168,0.08); backdrop-filter: blur(10px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .logo-text { font-family: 'Baloo 2', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--purple); }
+    .logo-text span { color: var(--saffron); }
+    .logo-sub { font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul a { display: block; padding: 8px 18px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+    nav ul a:hover { background: var(--card-bg); color: var(--purple); }
+    nav ul a.active { background: var(--purple); color: #fff; }
+    .nav-cta { padding: 9px 22px; background: var(--saffron) !important; color: #fff !important; border-radius: 8px; font-weight: 600 !important; }
+
+    /* ── COURSES HERO ── */
+    .courses-hero {
+      height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #FFF5EE 0%, #F0EAFF 100%);
+      text-align: center; padding: 0 40px; position: relative; overflow: hidden;
+    }
+    .ch-deco1 { position: absolute; top: -150px; right: -150px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, #FF6B1A0D, transparent 70%); }
+    .ch-deco2 { position: absolute; bottom: -100px; left: -100px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, #4B1FA80A, transparent 70%); }
+    .section-label { font-size: 0.8rem; color: var(--saffron); font-weight: 700; letter-spacing: 3px; display: block; margin-bottom: 14px; position: relative; z-index: 1; }
+    .courses-hero h1 { font-family: 'Baloo 2', sans-serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; color: var(--deep); margin-bottom: 18px; line-height: 1.15; position: relative; z-index: 1; }
+    .courses-hero h1 span { color: var(--saffron); }
+    .courses-hero p { color: var(--muted); font-size: 1.05rem; max-width: 540px; line-height: 1.8; margin-bottom: 40px; position: relative; z-index: 1; }
+
+    /* Filter tabs */
+    .filter-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+    .ftab {
+      padding: 10px 24px; border-radius: 100px; font-size: 0.88rem; font-weight: 600;
+      border: 2px solid #EDE8FF; color: var(--muted); cursor: pointer; background: var(--white);
+      transition: all 0.2s;
+    }
+    .ftab:hover, .ftab.active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    /* Course count bar */
+    .course-count-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--white); border-top: 2px solid #EDE8FF;
+      display: flex; justify-content: center; gap: 0;
+    }
+    .cc-item { flex: 1; max-width: 180px; padding: 16px 12px; text-align: center; border-right: 1px solid #EDE8FF; }
+    .cc-item:last-child { border-right: none; }
+    .cc-num { font-family: 'Baloo 2', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--purple); display: block; }
+    .cc-label { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── ALL COURSES ── */
+    .all-courses {
+      padding: 90px 56px; background: var(--sky);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .section-title { font-family: 'Baloo 2', sans-serif; font-size: 2rem; font-weight: 800; color: var(--deep); text-align: center; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 500px; margin: 0 auto 48px; line-height: 1.7; }
+
+    .courses-full-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; max-width: 1100px; width: 100%; }
+    .big-card {
+      background: var(--white); border-radius: 18px; overflow: hidden;
+      border: 1.5px solid #EDE8FF; box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .big-card:hover { transform: translateY(-6px); }
+    .big-card-head { padding: 28px 28px 20px; }
+    .bcard-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .bcard-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+    .ic-orange { background: linear-gradient(135deg, #FF6B1A22, #FFB83022); }
+    .ic-purple { background: linear-gradient(135deg, #4B1FA822, #7B4ED022); }
+    .ic-green  { background: linear-gradient(135deg, #00C57322, #00A36022); }
+    .ic-blue   { background: linear-gradient(135deg, #0077FF22, #00C5FF22); }
+    .ic-red    { background: linear-gradient(135deg, #FF003C22, #FF6B1A22); }
+    .bcard-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; padding: 4px 10px; border-radius: 100px; }
+    .t-sc { background: #FF6B1A15; color: var(--saffron); }
+    .t-math { background: #4B1FA815; color: var(--purple); }
+    .t-eng { background: #00C57315; color: #00a360; }
+    .t-comp { background: #0077FF15; color: #0055cc; }
+    .t-sst { background: #FF003C15; color: #cc0033; }
+    .big-card h3 { font-family: 'Baloo 2', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+    .big-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; margin-bottom: 16px; }
+    .include-list { list-style: none; margin-bottom: 4px; }
+    .include-list li { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text); padding: 5px 0; }
+    .include-list li::before { content: '✓'; color: #00C573; font-weight: 700; flex-shrink: 0; }
+    .big-card-foot {
+      padding: 20px 28px; border-top: 1.5px solid #EDE8FF;
+      background: var(--card-bg); display: flex; align-items: center; justify-content: space-between;
+    }
+    .fee-label { font-size: 0.72rem; color: var(--muted); display: block; }
+    .fee-amt { font-family: 'Baloo 2', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--purple); }
+    .enroll-btn {
+      padding: 10px 22px; background: var(--saffron); color: #fff;
+      border: none; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.25s;
+    }
+    .enroll-btn:hover { background: var(--purple); transform: translateY(-2px); }
+
+    /* ── SCHEDULE ── */
+    .schedule { padding: 80px 56px; background: var(--white); display: flex; flex-direction: column; align-items: center; }
+    .schedule-table { width: 100%; max-width: 900px; border-radius: 16px; overflow: hidden; border: 1.5px solid #EDE8FF; box-shadow: var(--shadow); }
+    .stable-head { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; background: var(--deep); }
+    .sh-cell { padding: 16px 20px; font-size: 0.8rem; font-weight: 600; color: var(--gold); letter-spacing: 1px; }
+    .stable-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; border-top: 1px solid #EDE8FF; transition: background 0.2s; }
+    .stable-row:hover { background: var(--card-bg); }
+    .sr-cell { padding: 16px 20px; font-size: 0.9rem; color: var(--text); display: flex; align-items: center; }
+    .sr-cell.bold { font-weight: 600; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .pill-open { background: #00C57315; color: #00a360; }
+    .pill-few  { background: #FFB83020; color: #cc8800; }
+    .pill-full { background: #FF003C15; color: #cc0033; }
+
+    footer { background: var(--deep); color: #9980c4; padding: 28px 56px; text-align: center; font-size: 0.85rem; border-top: 3px solid var(--saffron); }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">📚</div>
+      <div><div class="logo-text">MMOC <span>Teaching</span></div><div class="logo-sub">COACHING INSTITUTE</div></div>
+    </a>
+    <ul>
+      <li><a href="{% url 'index'%}">HOME</a></li>
+       <li><a href="{% url 'about'%}">ABOUT</a></li>
+       <li><a href="{% url 'Courses'%}" class="active">Courses</a></li>
+       <li><a href="{% url 'contact'%}">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- COURSES HERO -->
+  <section class="courses-hero">
+    <div class="ch-deco1"></div>
+    <div class="ch-deco2"></div>
+    <span class="section-label">✦ SABHI COURSES</span>
+    <h1>Apne <span>Subject</span> Ka<br>Best Course Chunein</h1>
+    <p>Class 6 se 12 tak, aur competitive exams ke liye bhi — MMOC Teaching mein sab milega. Expert faculty, chhoti batches, guaranteed results.</p>
+    <div class="filter-tabs">
+      <div class="ftab active">Sabhi Courses</div>
+      <div class="ftab">Class 6–8</div>
+      <div class="ftab">Class 9–10</div>
+      <div class="ftab">Class 11–12</div>
+      <div class="ftab">Competitive</div>
+    </div>
+    <div class="course-count-bar">
+      <div class="cc-item"><span class="cc-num">12</span><span class="cc-label">Total Courses</span></div>
+      <div class="cc-item"><span class="cc-num">4</span><span class="cc-label">Subjects</span></div>
+      <div class="cc-item"><span class="cc-num">15+</span><span class="cc-label">Batches</span></div>
+      <div class="cc-item"><span class="cc-num">Jul</span><span class="cc-label">Next Batch Starts</span></div>
+    </div>
+  </section>
+
+  <!-- ALL COURSES -->
+  <section class="all-courses">
+    <span class="section-label" style="margin-bottom:12px;">✦ DETAILED COURSES</span>
+    <h2 class="section-title">Hamare Sabhi Courses</h2>
+    <p class="section-sub">Har course expert teacher ke saath, regular tests aur notes ke saath aata hai.</p>
+    <div class="courses-full-grid">
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-orange">🧪</div>
+            <span class="bcard-tag t-sc">SCIENCE</span>
+          </div>
+          <h3>Science — Class 9 & 10</h3>
+          <p>Physics, Chemistry aur Biology ka complete board exam syllabus. NCERT-based approach ke saath practical understanding.</p>
+          <ul class="include-list">
+            <li>Chapter-wise notes aur PDF handouts</li>
+            <li>Weekly doubt sessions (online/offline)</li>
+            <li>Monthly mock tests</li>
+            <li>Board exam special preparation</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹3,500</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-purple">➗</div>
+            <span class="bcard-tag t-math">MATHEMATICS</span>
+          </div>
+          <h3>Mathematics — Class 8, 9 & 10</h3>
+          <p>Algebra, geometry, trigonometry — sab concepts step-by-step. 100/100 lana possible hai MMOC ke saath.</p>
+          <ul class="include-list">
+            <li>Shortcut techniques & problem solving</li>
+            <li>Extra practice sheets daily</li>
+            <li>4 days/week classes</li>
+            <li>Formula sheets provided</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹3,000</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-green">📝</div>
+            <span class="bcard-tag t-eng">ENGLISH</span>
+          </div>
+          <h3>English Grammar & Writing</h3>
+          <p>Grammar rules se letter writing tak — complete English skill development. Board aur entrance dono ke liye useful.</p>
+          <ul class="include-list">
+            <li>CBSE/RBSE pattern grammar</li>
+            <li>Essay, letter & application writing</li>
+            <li>Reading comprehension practice</li>
+            <li>Spoken English basic tips</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹2,500</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-blue">💻</div>
+            <span class="bcard-tag t-comp">COMPUTER</span>
+          </div>
+          <h3>Computer Science (Basic + Advanced)</h3>
+          <p>MS Office, internet basics, aur programming ke fundaments. Aaj ke zamane ka most important skill.</p>
+          <ul class="include-list">
+            <li>MS Word, Excel, PowerPoint</li>
+            <li>Basic Python programming</li>
+            <li>Internet & cyber safety</li>
+            <li>Practical lab sessions</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹2,800</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-red">🌍</div>
+            <span class="bcard-tag t-sst">SOCIAL SCIENCE</span>
+          </div>
+          <h3>Social Science — Class 9 & 10</h3>
+          <p>History, Geography, Civics aur Economics — sab subjects ek hi batch mein. Maps, diagrams aur point-wise revision.</p>
+          <ul class="include-list">
+            <li>Chapter summaries aur mnemonics</li>
+            <li>Map work practice</li>
+            <li>Previous year paper analysis</li>
+            <li>Quick revision booklets</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹2,200</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+      <div class="big-card">
+        <div class="big-card-head">
+          <div class="bcard-row">
+            <div class="bcard-icon ic-orange">🏆</div>
+            <span class="bcard-tag t-sc">ALL SUBJECTS</span>
+          </div>
+          <h3>Complete Package (All Subjects)</h3>
+          <p>Science + Maths + English + SST — ek complete package mein. Best value for money aur integrated learning.</p>
+          <ul class="include-list">
+            <li>Sabhi subjects ek hi jagah</li>
+            <li>Special discount on combo</li>
+            <li>Dedicated mentor allotted</li>
+            <li>Parent progress reports monthly</li>
+          </ul>
+        </div>
+        <div class="big-card-foot">
+          <div><span class="fee-label">Monthly Fee</span><span class="fee-amt">₹8,999</span></div>
+          <a href="contact.html" class="enroll-btn">Enroll Karo</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SCHEDULE TABLE -->
+  <section class="schedule">
+    <span class="section-label" style="display:block;text-align:center;margin-bottom:12px;">✦ BATCH SCHEDULE</span>
+    <h2 class="section-title" style="margin-bottom:8px;">July 2025 Batch Schedule</h2>
+    <p style="color:var(--muted);text-align:center;margin-bottom:36px;">Jaldi enroll karo — seats limited hain!</p>
+    <div class="schedule-table">
+      <div class="stable-head">
+        <div class="sh-cell">Course Name</div>
+        <div class="sh-cell">Timing</div>
+        <div class="sh-cell">Start Date</div>
+        <div class="sh-cell">Seats</div>
+      </div>
+      <div class="stable-row"><div class="sr-cell bold">Science (Class 9–10)</div><div class="sr-cell">7:00 AM – 8:30 AM</div><div class="sr-cell">1 July 2025</div><div class="sr-cell"><span class="pill pill-few">8 Remaining</span></div></div>
+      <div class="stable-row"><div class="sr-cell bold">Maths (Class 8–10)</div><div class="sr-cell">5:00 PM – 6:30 PM</div><div class="sr-cell">5 July 2025</div><div class="sr-cell"><span class="pill pill-few">5 Remaining</span></div></div>
+      <div class="stable-row"><div class="sr-cell bold">English Grammar</div><div class="sr-cell">4:00 PM – 5:00 PM</div><div class="sr-cell">10 July 2025</div><div class="sr-cell"><span class="pill pill-open">15 Seats Open</span></div></div>
+      <div class="stable-row"><div class="sr-cell bold">Computer Science</div><div class="sr-cell">6:00 PM – 7:30 PM</div><div class="sr-cell">12 July 2025</div><div class="sr-cell"><span class="pill pill-few">4 Remaining</span></div></div>
+      <div class="stable-row"><div class="sr-cell bold">Social Science</div><div class="sr-cell">8:00 AM – 9:00 AM</div><div class="sr-cell">15 July 2025</div><div class="sr-cell"><span class="pill pill-open">12 Seats Open</span></div></div>
+      <div class="stable-row"><div class="sr-cell bold">Complete Package</div><div class="sr-cell">Various</div><div class="sr-cell">1 July 2025</div><div class="sr-cell"><span class="pill pill-full">Full — Waitlist</span></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MMOC Teaching Coaching Institute, Udaipur &nbsp;|&nbsp;
+    <a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="courses.html">Courses</a> · <a href="contact.html">Contact</a></p>
+    <p style="margin-top:8px;font-size:0.78rem;">📍 Udaipur, Rajasthan &nbsp;|&nbsp; 📞 +91 98765 XXXXX &nbsp;|&nbsp; ✉️ info@mmocteaching.in</p>
+  </footer>
+
+</body>
+</html>

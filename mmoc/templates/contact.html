@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMOC Teaching Coaching | Contact</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Baloo+2:wght@400;600;800&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --saffron: #FF6B1A; --deep: #1A0A2E; --purple: #4B1FA8;
+      --gold: #FFB830; --sky: #E8F4FF; --white: #FFFFFF;
+      --text: #2D1B5E; --muted: #7B6A9A; --card-bg: #F7F3FF;
+      --shadow: 0 8px 32px rgba(75,31,168,0.13);
+    }
+
+    html, body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px; height: 68px;
+      background: rgba(255,255,255,0.96); border-bottom: 2px solid #FFB83022;
+      box-shadow: 0 2px 20px rgba(75,31,168,0.08); backdrop-filter: blur(10px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .logo-text { font-family: 'Baloo 2', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--purple); }
+    .logo-text span { color: var(--saffron); }
+    .logo-sub { font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul a { display: block; padding: 8px 18px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+    nav ul a:hover { background: var(--card-bg); color: var(--purple); }
+    nav ul a.active { background: var(--purple); color: #fff; }
+    .nav-cta { padding: 9px 22px; background: var(--saffron) !important; color: #fff !important; border-radius: 8px; font-weight: 600 !important; }
+
+    /* ── CONTACT HERO ── */
+    .contact-hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #FFF5EE 0%, #F0EAFF 100%);
+      padding: 0 56px; position: relative; overflow: hidden;
+    }
+    .cd1 { position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, #FF6B1A0C, transparent 70%); }
+    .cd2 { position: absolute; bottom: -150px; left: -100px; width: 450px; height: 450px; border-radius: 50%; background: radial-gradient(circle, #4B1FA80A, transparent 70%); }
+
+    .contact-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px;
+      align-items: start; max-width: 1100px; width: 100%; padding-top: 68px;
+    }
+    .section-label { font-size: 0.8rem; color: var(--saffron); font-weight: 700; letter-spacing: 3px; display: block; margin-bottom: 12px; }
+    .contact-info h1 { font-family: 'Baloo 2', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--deep); margin-bottom: 16px; line-height: 1.2; }
+    .contact-info h1 span { color: var(--saffron); }
+    .contact-info > p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 32px; }
+
+    .info-cards { display: flex; flex-direction: column; gap: 14px; }
+    .icard {
+      display: flex; align-items: center; gap: 16px;
+      background: var(--white); border: 1.5px solid #EDE8FF; border-radius: 12px;
+      padding: 16px 20px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .icard:hover { border-color: var(--saffron); box-shadow: 0 4px 16px #FF6B1A15; }
+    .icard-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+    .ii-orange { background: linear-gradient(135deg, #FF6B1A15, #FFB83015); }
+    .ii-purple { background: linear-gradient(135deg, #4B1FA815, #7B4ED015); }
+    .ii-green  { background: linear-gradient(135deg, #00C57315, #00A36015); }
+    .ii-blue   { background: linear-gradient(135deg, #0077FF15, #00C5FF15); }
+    .icard h4 { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+    .icard p { font-size: 0.92rem; color: var(--text); font-weight: 500; }
+
+    /* Timing block */
+    .timing-block {
+      margin-top: 20px; background: linear-gradient(135deg, var(--deep), #2D1060);
+      border-radius: 14px; padding: 20px 24px;
+    }
+    .timing-title { font-size: 0.72rem; color: var(--gold); letter-spacing: 2px; font-weight: 600; margin-bottom: 12px; display: block; }
+    .timing-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #ffffff0f; }
+    .timing-row:last-child { border-bottom: none; }
+    .timing-row span:first-child { font-size: 0.88rem; color: #c8bde0; }
+    .timing-row span:last-child { font-size: 0.88rem; color: #fff; font-weight: 600; }
+
+    /* ── FORM ── */
+    .contact-form {
+      background: var(--white); border-radius: 20px; padding: 40px 36px;
+      box-shadow: var(--shadow); border: 1.5px solid #EDE8FF;
+    }
+    .form-title { font-family: 'Baloo 2', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+    .form-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 28px; }
+    .field { margin-bottom: 18px; }
+    label { font-size: 0.8rem; font-weight: 600; color: var(--text); display: block; margin-bottom: 7px; }
+    input, select, textarea {
+      width: 100%; background: var(--card-bg); border: 1.5px solid #EDE8FF; border-radius: 10px;
+      color: var(--text); font-family: 'Poppins', sans-serif; font-size: 0.93rem;
+      padding: 12px 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #4B1FA815; background: var(--white); }
+    textarea { resize: vertical; min-height: 110px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .demo-check { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding: 14px 16px; background: #FF6B1A0A; border: 1.5px solid #FF6B1A22; border-radius: 10px; cursor: pointer; }
+    .demo-check input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--saffron); cursor: pointer; }
+    .demo-check label { font-size: 0.88rem; color: var(--text); font-weight: 500; cursor: pointer; margin: 0; }
+
+    .submit-btn {
+      width: 100%; padding: 15px; background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 6px 20px #FF6B1A33; transition: all 0.25s; letter-spacing: 0.5px;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px #FF6B1A44; }
+    .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 12px; }
+
+    .success-box {
+      display: none; margin-top: 16px; padding: 16px; background: #00C57312;
+      border: 1.5px solid #00C573; border-radius: 10px; text-align: center;
+      color: #006b3d; font-size: 0.88rem; font-weight: 600;
+    }
+
+    /* ── MAP / LOCATION ── */
+    .location-section {
+      min-height: 60vh; padding: 80px 56px;
+      background: var(--sky); display: flex; flex-direction: column; align-items: center;
+    }
+    .section-title { font-family: 'Baloo 2', sans-serif; font-size: 2rem; font-weight: 800; color: var(--deep); text-align: center; margin-bottom: 8px; }
+    .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; max-width: 1000px; width: 100%; margin-top: 40px; }
+    .loc-card {
+      background: var(--white); border-radius: 16px; padding: 28px 24px;
+      border: 1.5px solid #EDE8FF; box-shadow: var(--shadow); transition: transform 0.2s;
+    }
+    .loc-card:hover { transform: translateY(-4px); }
+    .loc-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .loc-card h3 { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--deep); font-size: 1rem; margin-bottom: 8px; }
+    .loc-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+
+    /* Map placeholder */
+    .map-box {
+      width: 100%; max-width: 1000px; height: 280px; border-radius: 16px;
+      background: linear-gradient(135deg, #F0EAFF, #E8F4FF);
+      border: 1.5px solid #EDE8FF; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; margin-top: 32px;
+      color: var(--muted); font-size: 1rem;
+    }
+    .map-box span { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+    .map-link { margin-top: 10px; color: var(--purple); font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .map-link:hover { text-decoration: underline; }
+
+    footer { background: var(--deep); color: #9980c4; padding: 28px 56px; text-align: center; font-size: 0.85rem; border-top: 3px solid var(--saffron); }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">📚</div>
+      <div><div class="logo-text">MMOC <span>Teaching</span></div><div class="logo-sub">COACHING INSTITUTE</div></div>
+    </a>
+   <ul>
+      <li><a href="{% url 'index'%}">HOME</a></li>
+       <li><a href="{% url 'about'%}">ABOUT</a></li>
+       <li><a href="{% url 'Courses'%}">Courses</a></li>
+       <li><a href="{% url 'contact'%}" class="active">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <div class="cd1"></div>
+    <div class="cd2"></div>
+    <div class="contact-grid">
+
+      <!-- LEFT -->
+      <div class="contact-info">
+        <span class="section-label">✦ HAMSE JUDEIN</span>
+        <h1>Aaj Hi <span>Shuru Karo</span> Apna Safar</h1>
+        <p>Ek free demo class ke liye abhi contact karo. Hamare teachers se milein, institute dekho, aur apna future plan banao.</p>
+        <div class="info-cards">
+          <div class="icard">
+            <div class="icard-icon ii-orange">📞</div>
+            <div><h4>Phone / WhatsApp</h4><p>+91 98765 43210</p></div>
+          </div>
+          <div class="icard">
+            <div class="icard-icon ii-purple">✉️</div>
+            <div><h4>Email</h4><p>info@mmocteaching.in</p></div>
+          </div>
+          <div class="icard">
+            <div class="icard-icon ii-green">📍</div>
+            <div><h4>Address</h4><p>Near Chetak Circle, Udaipur, Rajasthan 313001</p></div>
+          </div>
+          <div class="icard">
+            <div class="icard-icon ii-blue">🌐</div>
+            <div><h4>Social Media</h4><p>@MMOCTeaching (Instagram & YouTube)</p></div>
+          </div>
+        </div>
+        <div class="timing-block">
+          <span class="timing-title">📅 OFFICE TIMINGS</span>
+          <div class="timing-row"><span>Monday – Saturday</span><span>7:00 AM – 8:00 PM</span></div>
+          <div class="timing-row"><span>Sunday</span><span>9:00 AM – 1:00 PM</span></div>
+          <div class="timing-row"><span>Doubt Sessions</span><span>Weekends (Online)</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="contact-form">
+        <div class="form-title">Admission Enquiry Form</div>
+        <div class="form-sub">Apni details bharein — 30 minute mein callback milega.</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Student Ka Naam *</label>
+            <input type="text" id="sname" placeholder="Full name likhein"/>
+          </div>
+          <div class="field">
+            <label>Class *</label>
+            <select id="sclass">
+              <option value="">-- Class Chunein --</option>
+              <option>Class 6</option><option>Class 7</option><option>Class 8</option>
+              <option>Class 9</option><option>Class 10</option>
+              <option>Class 11</option><option>Class 12</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Parent Ka Naam *</label>
+            <input type="text" id="pname" placeholder="Parent ka naam"/>
+          </div>
+          <div class="field">
+            <label>Mobile Number *</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX"/>
+          </div>
+        </div>
+        <div class="field">
+          <label>Course / Subject *</label>
+          <select id="course">
+            <option value="">-- Course Chunein --</option>
+            <option>Science (Class 9–10)</option>
+            <option>Mathematics</option>
+            <option>English Grammar</option>
+            <option>Computer Science</option>
+            <option>Social Science</option>
+            <option>Complete Package (All Subjects)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Koi Sawaal Ya Message</label>
+          <textarea id="msg" placeholder="Koi bhi sawaal poochh sakte hain..."></textarea>
+        </div>
+        <div class="demo-check">
+          <input type="checkbox" id="demo"/>
+          <label for="demo">🎓 Mujhe Free Demo Class chahiye (teacher se milna hai)</label>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">📩 Enquiry Bhejo — Free Hai!</button>
+        <div class="success-box" id="successBox">
+          ✅ Aapki enquiry receive ho gayi! Hamare team member jald hi aapko call karenge. Dhanyavaad!
+        </div>
+        <p class="form-note">🔒 Aapki information secure hai. Koi spam nahi.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section">
+    <span class="section-label" style="text-align:center;display:block;margin-bottom:12px;">✦ HUMEIN DHUNDHO</span>
+    <h2 class="section-title">Hum Kahan Hain</h2>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <span class="loc-icon">🏢</span>
+        <h3>Main Campus</h3>
+        <p>Near Chetak Circle, Sukhadia Marg<br>Udaipur, Rajasthan 313001<br><br><strong>Landmark:</strong> SBI Bank ke samne</p>
+      </div>
+      <div class="loc-card">
+        <span class="loc-icon">🚌</span>
+        <h3>Kaise Pahunchein</h3>
+        <p>City bus: Route 5 (Chetak Circle stop)<br>Auto/Cab: "MMOC Coaching, Chetak Circle"<br><br>Parking available hai campus ke bahar.</p>
+      </div>
+      <div class="loc-card">
+        <span class="loc-icon">💻</span>
+        <h3>Online Classes</h3>
+        <p>Udaipur se bahar rehte hain? Koi baat nahi. Hamare sabhi courses online bhi available hain Zoom aur WhatsApp ke zariye.</p>
+      </div>
+    </div>
+    <div class="map-box">
+      <span>📍</span>
+      <p>MMOC Teaching Coaching — Udaipur, Rajasthan</p>
+      <a href="https://maps.google.com" target="_blank" class="map-link">Google Maps par Dekho →</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MMOC Teaching Coaching Institute, Udaipur &nbsp;|&nbsp;
+    <a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="courses.html">Courses</a> · <a href="contact.html">Contact</a></p>
+    <p style="margin-top:8px;font-size:0.78rem;">📍 Udaipur, Rajasthan &nbsp;|&nbsp; 📞 +91 98765 43210 &nbsp;|&nbsp; ✉️ info@mmocteaching.in</p>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const sname = document.getElementById('sname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const course = document.getElementById('course').value;
+      if (!sname || !phone || !course) {
+        alert('Kripya naam, phone aur course zaroor bharein.');
+        return;
+      }
+      document.getElementById('successBox').style.display = 'block';
+      document.querySelector('.submit-btn').disabled = true;
+      document.querySelector('.submit-btn').style.opacity = '0.6';
+    }
+  </script>
+
+</body>
+</html>

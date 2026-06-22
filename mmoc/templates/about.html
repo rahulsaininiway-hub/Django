@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMOC Teaching Coaching | About Us</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Baloo+2:wght@400;600;800&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --saffron: #FF6B1A; --deep: #1A0A2E; --purple: #4B1FA8;
+      --gold: #FFB830; --sky: #E8F4FF; --white: #FFFFFF;
+      --text: #2D1B5E; --muted: #7B6A9A; --card-bg: #F7F3FF;
+      --shadow: 0 8px 32px rgba(75,31,168,0.13);
+    }
+
+    html, body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px; height: 68px;
+      background: rgba(255,255,255,0.96); border-bottom: 2px solid #FFB83022;
+      box-shadow: 0 2px 20px rgba(75,31,168,0.08); backdrop-filter: blur(10px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon { width: 44px; height: 44px; border-radius: 10px; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+    .logo-text { font-family: 'Baloo 2', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--purple); line-height: 1; }
+    .logo-text span { color: var(--saffron); }
+    .logo-sub { font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul a { display: block; padding: 8px 18px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500; transition: all 0.2s; }
+    nav ul a:hover { background: var(--card-bg); color: var(--purple); }
+    nav ul a.active { background: var(--purple); color: #fff; }
+    .nav-cta { padding: 9px 22px; background: var(--saffron) !important; color: #fff !important; border-radius: 8px; font-weight: 600 !important; }
+    .nav-cta:hover { background: var(--purple) !important; }
+
+    /* ── ABOUT HERO ── */
+    .about-hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #FFF8F5 0%, #F0EAFF 60%, #E8F4FF 100%);
+      position: relative; overflow: hidden; padding: 0 56px;
+    }
+    .deco-circle {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .dc1 { width: 500px; height: 500px; background: radial-gradient(circle, #FF6B1A0C, transparent 70%); top: -200px; right: -100px; }
+    .dc2 { width: 350px; height: 350px; background: radial-gradient(circle, #4B1FA80A, transparent 70%); bottom: -100px; left: -80px; }
+
+    .about-hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; max-width: 1100px; width: 100%;
+    }
+    .section-label { font-size: 0.8rem; color: var(--saffron); font-weight: 700; letter-spacing: 3px; display: block; margin-bottom: 12px; }
+    .about-hero-text h1 { font-family: 'Baloo 2', sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: var(--deep); line-height: 1.2; margin-bottom: 20px; }
+    .about-hero-text h1 span { color: var(--saffron); }
+    .about-hero-text p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 14px; }
+
+    /* Timeline block */
+    .timeline { margin-top: 32px; }
+    .t-item { display: flex; gap: 18px; margin-bottom: 20px; }
+    .t-dot-col { display: flex; flex-direction: column; align-items: center; }
+    .t-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--saffron); flex-shrink: 0; margin-top: 4px; }
+    .t-line { width: 2px; flex: 1; background: #EDE8FF; margin-top: 4px; }
+    .t-year { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--purple); font-size: 0.9rem; min-width: 40px; }
+    .t-desc { color: var(--text); font-size: 0.92rem; }
+
+    /* Stats block */
+    .about-stats-card {
+      background: var(--white); border-radius: 20px; padding: 36px;
+      box-shadow: var(--shadow); border: 1.5px solid #EDE8FF;
+    }
+    .astat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+    .astat { text-align: center; padding: 24px 16px; background: var(--card-bg); border-radius: 12px; }
+    .astat-num { font-family: 'Baloo 2', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--purple); display: block; }
+    .astat-num.saffron { color: var(--saffron); }
+    .astat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+    .director-card { display: flex; gap: 16px; align-items: center; padding: 20px; background: linear-gradient(135deg, #1A0A2E, #2D1060); border-radius: 12px; }
+    .dir-avatar { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, var(--saffron), var(--gold)); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; flex-shrink: 0; }
+    .dir-name { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: #fff; font-size: 1rem; }
+    .dir-title { font-size: 0.78rem; color: var(--gold); }
+    .dir-quote { font-size: 0.85rem; color: #c8bde0; font-style: italic; margin-top: 4px; line-height: 1.5; }
+
+    /* ── TEACHERS ── */
+    .teachers {
+      min-height: 100vh; padding: 100px 56px;
+      background: var(--white); display: flex; flex-direction: column; align-items: center;
+    }
+    .section-title { font-family: 'Baloo 2', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--deep); text-align: center; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 500px; margin: 0 auto 56px; line-height: 1.7; }
+    .teachers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 1100px; width: 100%; }
+    .teacher-card {
+      background: var(--card-bg); border: 1.5px solid #EDE8FF; border-radius: 16px;
+      padding: 32px 24px; text-align: center; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .teacher-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .t-avatar { width: 80px; height: 80px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; }
+    .bg-orange { background: linear-gradient(135deg, #FF6B1A22, #FFB83022); }
+    .bg-purple { background: linear-gradient(135deg, #4B1FA822, #7B4ED022); }
+    .bg-green  { background: linear-gradient(135deg, #00C57322, #00A36022); }
+    .bg-blue   { background: linear-gradient(135deg, #0077FF22, #00C5FF22); }
+    .teacher-card h3 { font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--deep); margin-bottom: 4px; }
+    .teacher-sub { font-size: 0.8rem; color: var(--saffron); font-weight: 600; display: block; margin-bottom: 8px; }
+    .teacher-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .exp-badge { display: inline-block; margin-top: 12px; background: var(--white); border: 1px solid #EDE8FF; border-radius: 100px; padding: 4px 12px; font-size: 0.75rem; color: var(--purple); font-weight: 600; }
+
+    /* ── MISSION ── */
+    .mission {
+      min-height: 60vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--deep), #2D1060);
+      padding: 80px 56px; text-align: center;
+    }
+    .mission-inner { max-width: 720px; }
+    .mission-icon { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+    .mission h2 { font-family: 'Baloo 2', sans-serif; font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 20px; }
+    .mission p { color: #c8bde0; font-size: 1.05rem; line-height: 1.9; margin-bottom: 14px; }
+    .mission-values { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    .mval { background: #ffffff12; border: 1px solid #ffffff22; border-radius: 100px; padding: 8px 20px; color: var(--gold); font-size: 0.88rem; font-weight: 600; }
+
+    footer { background: var(--deep); color: #9980c4; padding: 28px 56px; text-align: center; font-size: 0.85rem; border-top: 3px solid var(--saffron); }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">📚</div>
+      <div><div class="logo-text">MMOC <span>Teaching</span></div><div class="logo-sub">COACHING INSTITUTE</div></div>
+    </a>
+   <ul>
+      <li><a href="{% url 'index'%}" >HOME</a></li>
+       <li><a href="{% url 'about'%}" class="active">ABOUT</a></li>
+       <li><a href="{% url 'Courses'%}">Courses</a></li>
+       <li><a href="{% url 'contact'%}">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="deco-circle dc1"></div>
+    <div class="deco-circle dc2"></div>
+    <div class="about-hero-inner">
+      <div class="about-hero-text">
+        <span class="section-label">✦ HAMARI KAHANI</span>
+        <h1>10 Saal Ki <span>Mehnat,</span> Hazaron Sapne Poore</h1>
+        <p>MMOC Teaching ki shuruaat 2015 mein ek chhoti si class se hui thi — sirf 8 students aur ek bada sapna. Aaj 2000+ students padh chuke hain aur humara safar jaari hai.</p>
+        <p>Udaipur ke students ko world-class coaching dena, yahi hamara mission tha aur aaj bhi yahi hai.</p>
+        <div class="timeline">
+          <div class="t-item">
+            <div class="t-dot-col"><div class="t-dot"></div><div class="t-line"></div></div>
+            <div><div class="t-year">2015</div><div class="t-desc">MMOC Teaching ki sthapna, pehli batch of 8 students</div></div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot-col"><div class="t-dot" style="background:var(--purple)"></div><div class="t-line"></div></div>
+            <div><div class="t-year">2018</div><div class="t-desc">Naya campus, 200+ students, 5 expert teachers join kiye</div></div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot-col"><div class="t-dot" style="background:var(--gold)"></div><div class="t-line"></div></div>
+            <div><div class="t-year">2021</div><div class="t-desc">Online classes shuru — COVID ke baad bhi results top class</div></div>
+          </div>
+          <div class="t-item">
+            <div class="t-dot-col"><div class="t-dot"></div></div>
+            <div><div class="t-year">2025</div><div class="t-desc">2000+ alumni, 98% pass rate, Rajasthan ka top coaching</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-stats-card">
+        <div class="astat-grid">
+          <div class="astat"><span class="astat-num">2000+</span><span class="astat-label">Total Students</span></div>
+          <div class="astat"><span class="astat-num saffron">98%</span><span class="astat-label">Pass Rate</span></div>
+          <div class="astat"><span class="astat-num">150+</span><span class="astat-label">Board Toppers</span></div>
+          <div class="astat"><span class="astat-num saffron">15+</span><span class="astat-label">Expert Faculty</span></div>
+        </div>
+        <div class="director-card">
+          <div class="dir-avatar">👨‍🏫</div>
+          <div>
+            <div class="dir-name">Mr. Mahesh Meena</div>
+            <div class="dir-title">Founder & Director, MMOC Teaching</div>
+            <div class="dir-quote">"Har bachche mein talent hai — bas ek sahi disha chahiye."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEACHERS -->
+  <section class="teachers">
+    <span class="section-label" style="display:block;text-align:center;margin-bottom:12px;">✦ HAMARE GURU</span>
+    <h2 class="section-title">Expert Faculty Team</h2>
+    <p class="section-sub">Hamare teachers sirf padhate nahi — inspire karte hain. Har subject mein decades ka experience.</p>
+    <div class="teachers-grid">
+      <div class="teacher-card">
+        <div class="t-avatar bg-orange">👨‍🏫</div>
+        <h3>Mr. Mahesh Meena</h3>
+        <span class="teacher-sub">Science & Physics</span>
+        <p>M.Sc Physics. Board exam pattern ke expert. Concepts ko bahut simple tarike se samjhate hain.</p>
+        <span class="exp-badge">⭐ 12 Saal Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="t-avatar bg-purple">👩‍🏫</div>
+        <h3>Mrs. Sunita Sharma</h3>
+        <span class="teacher-sub">Mathematics</span>
+        <p>M.Sc Maths, B.Ed. 500+ students ko maths mein distinction dilai hai.</p>
+        <span class="exp-badge">⭐ 10 Saal Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="t-avatar bg-green">👨‍💼</div>
+        <h3>Mr. Ankit Joshi</h3>
+        <span class="teacher-sub">English Language</span>
+        <p>MA English Literature. Grammar aur writing skills mein specialist. Spoken English bhi sikhate hain.</p>
+        <span class="exp-badge">⭐ 8 Saal Experience</span>
+      </div>
+      <div class="teacher-card">
+        <div class="t-avatar bg-blue">👩‍💻</div>
+        <h3>Ms. Pooja Patel</h3>
+        <span class="teacher-sub">Computer Science</span>
+        <p>BCA, MCA. Programming aur MS Office mein expert. Students ko digital skills se empower karti hain.</p>
+        <span class="exp-badge">⭐ 7 Saal Experience</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission">
+    <div class="mission-inner">
+      <span class="mission-icon">🎯</span>
+      <h2>Hamara Mission & Vision</h2>
+      <p>MMOC Teaching ka mission hai — Rajasthan ke har chhote sheher aur gaon ke bachche ko quality education dena jo sirf bade shahron mein milti thi. Hum mante hain ki education se hi samaj badlega.</p>
+      <p>Humara vision hai ki 2030 tak 10,000+ students ki zindagi mein positive badlaav laayen aur MMOC Teaching ka naam poore Rajasthan mein ek vishwasneey naam bane.</p>
+      <div class="mission-values">
+        <span class="mval">🌟 Excellence</span>
+        <span class="mval">❤️ Dedication</span>
+        <span class="mval">🤝 Integrity</span>
+        <span class="mval">📈 Growth</span>
+        <span class="mval">🧠 Innovation</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 MMOC Teaching Coaching Institute, Udaipur &nbsp;|&nbsp;
+    <a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="courses.html">Courses</a> · <a href="contact.html">Contact</a></p>
+    <p style="margin-top:8px;font-size:0.78rem;">📍 Udaipur, Rajasthan &nbsp;|&nbsp; 📞 +91 98765 XXXXX &nbsp;|&nbsp; ✉️ info@mmocteaching.in</p>
+  </footer>
+
+</body>
+</html>

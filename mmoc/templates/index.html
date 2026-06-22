@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MMOC Teaching Coaching | Home</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Baloo+2:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --saffron:  #FF6B1A;
+      --deep:     #1A0A2E;
+      --purple:   #4B1FA8;
+      --gold:     #FFB830;
+      --sky:      #E8F4FF;
+      --white:    #FFFFFF;
+      --text:     #2D1B5E;
+      --muted:    #7B6A9A;
+      --card-bg:  #F7F3FF;
+      --shadow:   0 8px 32px rgba(75,31,168,0.13);
+    }
+
+    html, body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); scroll-behavior: smooth; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 56px; height: 68px;
+      background: rgba(255,255,255,0.96); border-bottom: 2px solid #FFB83022;
+      box-shadow: 0 2px 20px rgba(75,31,168,0.08); backdrop-filter: blur(10px);
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--saffron), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; box-shadow: 0 4px 12px #FF6B1A44;
+    }
+    .logo-text { font-family: 'Baloo 2', sans-serif; font-size: 1.35rem; font-weight: 800; color: var(--purple); line-height: 1; }
+    .logo-text span { color: var(--saffron); }
+    .logo-sub { font-size: 0.6rem; color: var(--muted); letter-spacing: 1px; font-weight: 400; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul a {
+      display: block; padding: 8px 18px; border-radius: 8px;
+      text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 500;
+      transition: all 0.2s;
+    }
+    nav ul a:hover { background: var(--card-bg); color: var(--purple); }
+    nav ul a.active { background: var(--purple); color: #fff; }
+    .nav-cta {
+      padding: 9px 22px; background: var(--saffron); color: #fff !important;
+      border-radius: 8px; font-weight: 600 !important; box-shadow: 0 4px 12px #FF6B1A33;
+    }
+    .nav-cta:hover { background: var(--purple) !important; color: #fff !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--deep) 0%, #2D1060 50%, #1A0A2E 100%);
+    }
+    .hero-shapes { position: absolute; inset: 0; pointer-events: none; }
+    .circle1 {
+      position: absolute; width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, #FF6B1A22 0%, transparent 70%);
+      top: -150px; right: -150px;
+    }
+    .circle2 {
+      position: absolute; width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, #FFB83015 0%, transparent 70%);
+      bottom: -100px; left: -100px;
+    }
+    .dots-grid {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, #ffffff0a 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px;
+      align-items: center; max-width: 1140px; width: 100%; padding: 0 40px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ffffff12; border: 1px solid #ffffff22; border-radius: 100px;
+      padding: 6px 16px 6px 8px; margin-bottom: 24px;
+    }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: blink 1.6s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .badge span { font-size: 0.78rem; color: var(--gold); font-weight: 500; letter-spacing: 0.5px; }
+    .hero-left h1 {
+      font-family: 'Baloo 2', sans-serif; font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-left h1 .highlight {
+      color: var(--gold);
+      background: linear-gradient(90deg, var(--gold), var(--saffron));
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-left p { color: #c8bde0; font-size: 1.05rem; line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 32px; background: linear-gradient(135deg, var(--saffron), var(--gold));
+      color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      box-shadow: 0 8px 24px #FF6B1A44; transition: all 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px #FF6B1A55; }
+    .btn-ghost {
+      padding: 14px 32px; background: transparent; color: #fff;
+      border: 1.5px solid #ffffff44; border-radius: 10px; font-size: 1rem; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-block; transition: all 0.25s;
+    }
+    .btn-ghost:hover { background: #ffffff12; border-color: #fff6; }
+
+    /* Hero card */
+    .hero-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px; padding: 32px 28px; backdrop-filter: blur(10px);
+    }
+    .hero-card-title { color: var(--gold); font-size: 0.78rem; letter-spacing: 2px; font-weight: 600; margin-bottom: 20px; }
+    .course-list { list-style: none; }
+    .course-list li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid #ffffff0f; color: #e8deff; font-size: 0.95rem;
+    }
+    .course-list li:last-child { border-bottom: none; }
+    .course-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .c1 { background: #FF6B1A22; } .c2 { background: #FFB83022; }
+    .c3 { background: #4B1FA822; } .c4 { background: #00C57322; }
+    .course-info .name { font-weight: 600; color: #fff; font-size: 0.9rem; }
+    .course-info .meta { font-size: 0.76rem; color: #9980c4; }
+    .course-seats { margin-left: auto; font-family: 'Baloo 2', sans-serif; font-size: 0.78rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+    /* Hero stats */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: #ffffff08; border-top: 1px solid #ffffff0f;
+      display: flex; justify-content: center; z-index: 1;
+    }
+    .hstat { flex: 1; max-width: 200px; padding: 20px 16px; text-align: center; border-right: 1px solid #ffffff0f; }
+    .hstat:last-child { border-right: none; }
+    .hstat-num { font-family: 'Baloo 2', sans-serif; font-size: 2rem; font-weight: 800; color: var(--gold); display: block; }
+    .hstat-label { font-size: 0.78rem; color: #9980c4; }
+
+    /* ── WHY US ── */
+    .why {
+      min-height: 100vh; padding: 100px 56px;
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--sky);
+    }
+    .section-label { font-size: 0.8rem; color: var(--saffron); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 12px; text-align: center; }
+    .section-title { font-family: 'Baloo 2', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--deep); text-align: center; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); text-align: center; max-width: 500px; margin: 0 auto 56px; line-height: 1.7; }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1100px; width: 100%; }
+    .why-card {
+      background: var(--white); border-radius: 16px; padding: 36px 28px;
+      box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .why-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(75,31,168,0.2); }
+    .why-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--saffron), var(--gold));
+      transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .why-card:hover::after { transform: scaleX(1); }
+    .wcard-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+    .why-card h3 { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--deep); margin-bottom: 10px; }
+    .why-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ── COURSES TEASER ── */
+    .courses-teaser {
+      min-height: 100vh; padding: 100px 56px;
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--white);
+    }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; width: 100%; }
+    .ccard {
+      border-radius: 16px; overflow: hidden;
+      border: 1.5px solid #EDE8FF; transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .ccard:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .ccard-top { padding: 28px 24px 20px; }
+    .ccard-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; padding: 4px 10px; border-radius: 100px; display: inline-block; margin-bottom: 14px; }
+    .tag-sc { background: #FF6B1A15; color: var(--saffron); }
+    .tag-math { background: #4B1FA815; color: var(--purple); }
+    .tag-eng { background: #00C57315; color: #00a360; }
+    .tag-comp { background: #FFB83015; color: #cc8800; }
+    .ccard h3 { font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--deep); margin-bottom: 8px; }
+    .ccard p { color: var(--muted); font-size: 0.85rem; line-height: 1.6; }
+    .ccard-foot {
+      padding: 16px 24px; border-top: 1.5px solid #EDE8FF;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card-bg);
+    }
+    .ccard-meta { font-size: 0.8rem; color: var(--muted); }
+    .ccard-price { font-family: 'Baloo 2', sans-serif; font-size: 1.1rem; font-weight: 800; color: var(--purple); }
+    .view-all-wrap { margin-top: 44px; }
+    .btn-outline-purple {
+      padding: 13px 36px; border: 2px solid var(--purple); color: var(--purple);
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600; text-decoration: none;
+      display: inline-block; transition: all 0.25s;
+    }
+    .btn-outline-purple:hover { background: var(--purple); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); color: #9980c4;
+      padding: 28px 56px; text-align: center;
+      font-size: 0.85rem; border-top: 3px solid var(--saffron);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <div class="logo-icon">📚</div>
+      <div>
+        <div class="logo-text">MMOC <span>Teaching</span></div>
+        <div class="logo-sub">COACHING INSTITUTE</div>
+      </div>
+    </a>
+    <ul>
+      <li><a href="{% url 'index'%}" class="active">HOME</a></li>
+       <li><a href="{% url 'about'%}">ABOUT</a></li>
+       <li><a href="{% url 'Courses'%}">Courses</a></li>
+       <li><a href="{% url 'contact'%}">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-shapes">
+      <div class="circle1"></div>
+      <div class="circle2"></div>
+      <div class="dots-grid"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="badge"><span class="badge-dot"></span><span>Udaipur ka #1 Coaching Institute</span></div>
+        <h1>Sapno Ko <span class="highlight">Hakeekat</span> Mein Badlo</h1>
+        <p>MMOC Teaching mein milega expert guidance, proven results aur ek aise environment jo aapke andar ka champion jagaye. Class 6 se leke competitive exams tak — sabka safar yahan se shuru hota hai.</p>
+        <div class="hero-btns">
+          <a href="courses.html" class="btn-primary">📖 Courses Dekho</a>
+          <a href="contact.html" class="btn-ghost">📞 Free Demo Lein</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-title">▶ UPCOMING BATCHES</div>
+        <ul class="course-list">
+          <li>
+            <div class="course-icon c1">🧪</div>
+            <div class="course-info"><div class="name">Science (Class 9–10)</div><div class="meta">Batch starts: 1 July 2025</div></div>
+            <span class="course-seats">12 Seats Left</span>
+          </li>
+          <li>
+            <div class="course-icon c2">➗</div>
+            <div class="course-info"><div class="name">Mathematics (Class 8–10)</div><div class="meta">Batch starts: 5 July 2025</div></div>
+            <span class="course-seats">8 Seats Left</span>
+          </li>
+          <li>
+            <div class="course-icon c3">📝</div>
+            <div class="course-info"><div class="name">English Grammar</div><div class="meta">Batch starts: 10 July 2025</div></div>
+            <span class="course-seats">15 Seats Left</span>
+          </li>
+          <li>
+            <div class="course-icon c4">💻</div>
+            <div class="course-info"><div class="name">Computer Science</div><div class="meta">Batch starts: 12 July 2025</div></div>
+            <span class="course-seats">6 Seats Left</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">2000+</span><span class="hstat-label">Students Padhaye</span></div>
+      <div class="hstat"><span class="hstat-num">98%</span><span class="hstat-label">Pass Result</span></div>
+      <div class="hstat"><span class="hstat-num">15+</span><span class="hstat-label">Expert Teachers</span></div>
+      <div class="hstat"><span class="hstat-num">10 Yr</span><span class="hstat-label">Ka Experience</span></div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <span class="section-label">✦ Hum Kyon Alag Hain</span>
+    <h2 class="section-title">MMOC Teaching Kyun Chunein?</h2>
+    <p class="section-sub">Sirf padhai nahi, poora career build karte hain. Yahan har student special hai.</p>
+    <div class="why-grid">
+      <div class="why-card"><span class="wcard-icon">👨‍🏫</span><h3>Expert Faculty</h3><p>Hamare sabhi teachers 10+ saal ke anubhavi hain. Subject ka knowledge aur teaching style — dono mein best.</p></div>
+      <div class="why-card"><span class="wcard-icon">📊</span><h3>Proven Results</h3><p>98% pass percentage, 150+ board toppers — yeh numbers hamari mehnat ka saboot hain.</p></div>
+      <div class="why-card"><span class="wcard-icon">📱</span><h3>Digital Learning</h3><p>Class recordings, PDF notes, aur doubt sessions online bhi available — kabhi bhi, kahin bhi padho.</p></div>
+      <div class="why-card"><span class="wcard-icon">🎯</span><h3>Personal Attention</h3><p>Chhoti batches mein padhai hoti hai taaki har student ko individual attention mile. Koi bhi peeche na rahe.</p></div>
+      <div class="why-card"><span class="wcard-icon">📝</span><h3>Weekly Tests</h3><p>Regular mock tests aur practice papers se exam ka pressure nahi, confidence build hota hai.</p></div>
+      <div class="why-card"><span class="wcard-icon">💰</span><h3>Affordable Fees</h3><p>Quality education ko amir-garib ka muaawaza nahi banna chahiye. Hamari fees sab ke liye accessible hai.</p></div>
+    </div>
+  </section>
+
+  <!-- COURSES TEASER -->
+  <section class="courses-teaser">
+    <span class="section-label">✦ Popular Courses</span>
+    <h2 class="section-title">Hamare Top Courses</h2>
+    <p class="section-sub">Har class, har subject — sab MMOC Teaching mein milega.</p>
+    <div class="courses-grid">
+      <div class="ccard">
+        <div class="ccard-top">
+          <span class="ccard-tag tag-sc">SCIENCE</span>
+          <h3>Science (Class 9 & 10)</h3>
+          <p>Physics, Chemistry aur Biology ka poora syllabus board exam focus ke saath.</p>
+        </div>
+        <div class="ccard-foot"><span class="ccard-meta">🕐 6 Months | 3 Days/Week</span><span class="ccard-price">₹3,500/mo</span></div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-top">
+          <span class="ccard-tag tag-math">MATHEMATICS</span>
+          <h3>Maths (Class 8, 9 & 10)</h3>
+          <p>Algebra se geometry tak — concepts clear karo aur 100/100 lane ki taiyari karo.</p>
+        </div>
+        <div class="ccard-foot"><span class="ccard-meta">🕐 6 Months | 4 Days/Week</span><span class="ccard-price">₹3,000/mo</span></div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-top">
+          <span class="ccard-tag tag-eng">ENGLISH</span>
+          <h3>English Grammar & Writing</h3>
+          <p>Grammar, comprehension, letter writing — sabhi skills jo board aur competitive exams mein kaam aati hain.</p>
+        </div>
+        <div class="ccard-foot"><span class="ccard-meta">🕐 4 Months | 3 Days/Week</span><span class="ccard-price">₹2,500/mo</span></div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-top">
+          <span class="ccard-tag tag-comp">COMPUTER</span>
+          <h3>Computer Science (Basics + Advanced)</h3>
+          <p>MS Office se programming tak — aaj ke zamane ka sabse zaroori skill seekho.</p>
+        </div>
+        <div class="ccard-foot"><span class="ccard-meta">🕐 3 Months | 5 Days/Week</span><span class="ccard-price">₹2,800/mo</span></div>
+      </div>
+    </div>
+    <div class="view-all-wrap"><a href="courses.html" class="btn-outline-purple">Sabhi Courses Dekho →</a></div>
+  </section>
+
+  <footer>
+    <p>© 2025 MMOC Teaching Coaching Institute, Udaipur &nbsp;|&nbsp;
+    <a href="index.html">Home</a> · <a href="about.html">About</a> · <a href="courses.html">Courses</a> · <a href="contact.html">Contact</a></p>
+    <p style="margin-top:8px; font-size:0.78rem;">📍 Udaipur, Rajasthan &nbsp;|&nbsp; 📞 +91 98765 XXXXX &nbsp;|&nbsp; ✉️ info@mmocteaching.in</p>
+  </footer>
+
+</body>
+</html>
