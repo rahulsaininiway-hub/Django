@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield | Services</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:    #030a0f;
+      --card:  #071520;
+      --border:#0ff3;
+      --cyan:  #00ffe7;
+      --blue:  #0077ff;
+      --red:   #ff003c;
+      --text:  #c8e6f5;
+      --dim:   #4a7a96;
+      --glow:  0 0 16px #00ffe799;
+    }
+
+    html, body { background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: #030a0fcc; border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .logo { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--cyan); letter-spacing: 3px; text-shadow: var(--glow); }
+    .logo span { color: var(--red); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { color: var(--dim); font-size: 0.95rem; text-decoration: none; font-family: 'Share Tech Mono', monospace; letter-spacing: 1px; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--cyan); text-shadow: var(--glow); }
+
+    /* ─── SERVICES HERO ─── */
+    .services-hero {
+      height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 0 24px; position: relative; overflow: hidden;
+    }
+    .radial-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, #0077ff0a 0%, transparent 70%);
+    }
+    .hex-pattern {
+      position: absolute; inset: 0; opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32z' fill='none' stroke='%2300ffe7' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 56px 100px;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--red); letter-spacing: 4px; display: block; margin-bottom: 16px; }
+    h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; color: #fff; margin-bottom: 20px; }
+    h1 span { color: var(--cyan); }
+    .sub { color: var(--dim); font-size: 1.1rem; max-width: 520px; margin: 0 auto 40px; line-height: 1.7; }
+
+    /* PRICING CARDS */
+    .plans { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; padding: 0 24px; position: relative; z-index: 1; }
+    .plan {
+      background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 36px 28px; width: 280px; position: relative; transition: transform 0.3s, border-color 0.3s;
+    }
+    .plan:hover { transform: translateY(-8px); border-color: var(--cyan); }
+    .plan.featured { border-color: var(--cyan); }
+    .plan.featured::before {
+      content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--cyan); color: #030a0f; font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem; padding: 3px 12px; letter-spacing: 2px;
+    }
+    .plan-name { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: var(--dim); letter-spacing: 2px; margin-bottom: 12px; }
+    .plan-price { font-family: 'Orbitron', sans-serif; font-size: 2.4rem; color: #fff; margin-bottom: 4px; }
+    .plan-price span { font-size: 1rem; color: var(--dim); }
+    .plan-desc { color: var(--dim); font-size: 0.88rem; margin-bottom: 24px; }
+    .plan ul { list-style: none; margin-bottom: 28px; }
+    .plan ul li { padding: 8px 0; border-bottom: 1px solid #0ff1; font-size: 0.92rem; color: var(--text); }
+    .plan ul li::before { content: '✓  '; color: var(--cyan); font-family: 'Share Tech Mono', monospace; }
+    .btn { display: block; text-align: center; padding: 12px; border-radius: 2px; font-family: 'Share Tech Mono', monospace; font-size: 0.88rem; letter-spacing: 2px; text-decoration: none; cursor: pointer; transition: all 0.25s; }
+    .btn-outline { border: 1px solid var(--cyan); color: var(--cyan); background: transparent; }
+    .btn-outline:hover { background: #00ffe715; }
+    .btn-fill { background: var(--cyan); color: #030a0f; border: none; box-shadow: var(--glow); }
+    .btn-fill:hover { background: #fff; }
+
+    /* ─── SERVICES LIST ─── */
+    .services-list {
+      padding: 100px 48px; border-top: 1px solid var(--border);
+    }
+    .section-head { text-align: center; margin-bottom: 60px; }
+    .section-head h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: #fff; margin-bottom: 10px; }
+    .section-head p { color: var(--dim); }
+
+    .svc-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .svc-item {
+      display: flex; gap: 20px; padding: 28px; background: var(--card);
+      border: 1px solid var(--border); border-radius: 4px; transition: border-color 0.3s;
+    }
+    .svc-item:hover { border-color: var(--cyan); }
+    .svc-icon { font-size: 2rem; flex-shrink: 0; }
+    .svc-item h3 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: var(--cyan); margin-bottom: 8px; }
+    .svc-item p { color: var(--dim); font-size: 0.9rem; line-height: 1.6; }
+
+    /* PROCESS */
+    .process {
+      padding: 80px 48px; border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .steps { display: flex; justify-content: center; gap: 0; max-width: 900px; margin: 40px auto 0; }
+    .step { flex: 1; padding: 24px 20px; border-right: 1px solid var(--border); position: relative; }
+    .step:last-child { border-right: none; }
+    .step-num { font-family: 'Orbitron', sans-serif; font-size: 0.7rem; color: var(--cyan); letter-spacing: 2px; display: block; margin-bottom: 10px; }
+    .step h3 { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: #fff; margin-bottom: 8px; }
+    .step p { color: var(--dim); font-size: 0.85rem; line-height: 1.5; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 48px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--dim); }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cyber<span>Shield</span></div>
+   <ul>
+      <li><a href="{% url 'index'%}">[ HOME ]</a></li>
+      <li><a href="{% url 'about'%}">[ ABOUT ]</a></li>
+      <li><a href="{% url 'Services'%}" class="active">[ SERVICES ]</a></li>
+      <li><a href="{% url 'contact'%}">[ CONTACT ]</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="services-hero">
+    <div class="radial-bg"></div>
+    <div class="hex-pattern"></div>
+    <div class="hero-content">
+      <span class="eyebrow">&gt; CHOOSE_YOUR_PROTECTION</span>
+      <h1>Hamari <span>Services</span><br>& Plans</h1>
+      <p class="sub">Startup se lekar enterprise tak — har size ke liye customized cyber security packages.</p>
+    </div>
+    <div class="plans" style="margin-top: 40px;">
+      <div class="plan">
+        <div class="plan-name">STARTER</div>
+        <div class="plan-price">₹4,999<span>/mo</span></div>
+        <div class="plan-desc">Chhote businesses ke liye</div>
+        <ul>
+          <li>Basic Firewall Setup</li>
+          <li>Weekly Vulnerability Scan</li>
+          <li>Email Security</li>
+          <li>8x5 Support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline">GET STARTED</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">PROFESSIONAL</div>
+        <div class="plan-price">₹14,999<span>/mo</span></div>
+        <div class="plan-desc">Growing companies ke liye</div>
+        <ul>
+          <li>Advanced Threat Detection</li>
+          <li>Daily Pen Testing</li>
+          <li>SOC Monitoring 24/7</li>
+          <li>Incident Response</li>
+          <li>Compliance Reports</li>
+        </ul>
+        <a href="contact.html" class="btn btn-fill">GET STARTED</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">ENTERPRISE</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-desc">Large organizations ke liye</div>
+        <ul>
+          <li>Dedicated Security Team</li>
+          <li>Zero-Trust Architecture</li>
+          <li>Red Team Exercises</li>
+          <li>SLA Guaranteed</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline">CONTACT US</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES LIST -->
+  <section class="services-list">
+    <div class="section-head">
+      <span class="eyebrow" style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--red);letter-spacing:4px;display:block;margin-bottom:12px;">&gt; ALL_SERVICES</span>
+      <h2>Sabhi Services</h2>
+      <p>Comprehensive cyber security solutions ek jagah pe.</p>
+    </div>
+    <div class="svc-row">
+      <div class="svc-item"><span class="svc-icon">🛡️</span><div><h3>Network Security</h3><p>Firewall management, IDS/IPS deployment, VPN configuration aur network segmentation.</p></div></div>
+      <div class="svc-item"><span class="svc-icon">🔐</span><div><h3>Data Encryption</h3><p>End-to-end encryption, key management, secure data storage aur transmission protocols.</p></div></div>
+      <div class="svc-item"><span class="svc-icon">🕵️</span><div><h3>Penetration Testing</h3><p>Black-box, white-box aur grey-box testing. OWASP Top 10 coverage guaranteed.</p></div></div>
+      <div class="svc-item"><span class="svc-icon">☁️</span><div><h3>Cloud Security</h3><p>AWS, Azure, GCP security posture management aur CSPM implementation.</p></div></div>
+      <div class="svc-item"><span class="svc-icon">🤖</span><div><h3>AI Threat Detection</h3><p>ML-powered anomaly detection jo real-time mein zero-day threats identify karta hai.</p></div></div>
+      <div class="svc-item"><span class="svc-icon">📋</span><div><h3>Compliance & Audit</h3><p>ISO 27001, GDPR, PCI-DSS, aur RBI cyber guidelines ke liye full compliance support.</p></div></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="section-head">
+      <span class="eyebrow" style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--red);letter-spacing:4px;display:block;margin-bottom:12px;">&gt; HOW_IT_WORKS</span>
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:2rem;color:#fff;margin-bottom:10px;">Humara Process</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="step-num">STEP 01</span><h3>ASSESS</h3><p>Aapke current security posture ka complete audit karte hain.</p></div>
+      <div class="step"><span class="step-num">STEP 02</span><h3>DESIGN</h3><p>Custom security architecture plan banate hain aapke needs ke hisaab se.</p></div>
+      <div class="step"><span class="step-num">STEP 03</span><h3>DEPLOY</h3><p>Zero-downtime deployment ke saath solutions implement karte hain.</p></div>
+      <div class="step"><span class="step-num">STEP 04</span><h3>MONITOR</h3><p>24/7 SOC monitoring se threats ko proactively detect karte hain.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberShield India &nbsp;|&nbsp;
+    <a href="{% url 'index'%}">[ HOME ]</a><a href="{% url 'about'%}">[ ABOUT ]</a><a href="{% url 'Services'%}" class="active">[ SERVICES ]</a><a href="{% url 'contact'%}">[ CONTACT ]</a>
+    </footer>
+
+</body>
+</html>

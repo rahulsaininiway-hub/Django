@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajasthan Tourism — Padharo Mhare Des</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">🏰 Rajasthan Tourism<span>Padharo Mhare Des — पधारो म्हारे देस</span></div>
+  <div class="nav-links">
+      <h4>Quick Links</h4>
+     <a href="{% url 'index' %}">🏠 Home</a>
+      <a href="{% url 'about'%}">About</a> 
+      <a href="{% url 'places'%}">🗺️ Tourist Places</a>
+      <a href="{% url 'culture'%}">🎭 Culture & Heritage</a>
+      <a href="{% url 'contact'%}">📬 Contact Us</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Bharat ka Sabse Rangeen Rajya ✦</div>
+  <h1>🏜️ Padharo Mhare Des<br><span>पधारो म्हारे देस</span></h1>
+  <p>Rajasthan — veerata, virasat aur vibhinnata ki anokhi dharti. Yahan ke mahal, kile, reti ke dune, rang-birangi sanskriti, swaadisht khaana aur mehmaan-nawaazi aapko baar baar yahan aane par majboor kar degi.</p>
+  <div class="hero-btns">
+    <a href="places.html"><button class="btn-gold">✈️ Sthal Dekhein</button></a>
+    <a href="contact.html"><button class="btn-outline">📞 Tour Book Karein</button></a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">33</div><div class="stat-l">Zile</div></div>
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Kile & Mahal</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">UNESCO Sites</div></div>
+  <div class="stat"><div class="stat-n">342K</div><div class="stat-l">Sq. Km Area</div></div>
+  <div class="stat"><div class="stat-n">50L+</div><div class="stat-l">Videshi Paryatak</div></div>
+  <div class="stat"><div class="stat-n">5000</div><div class="stat-l">Saal Purana Itihas</div></div>
+</div>
+
+<!-- WHY RAJASTHAN -->
+<div class="sec">
+  <div class="sec-title">Rajasthan Kyun Aayein?</div>
+  <div class="sec-sub">Yahan aane ke 8 khaas karan</div>
+  <div class="gold-bar"></div>
+  <div class="grid4">
+    <div class="card">
+      <div class="card-top" style="background:#FFF3E0">🏯</div>
+      <div class="card-body">
+        <div class="card-title">Aitihasik Kile</div>
+        <div class="card-desc">Mehrangarh, Amber, Chittorgarh, Jaisalmer — in kilo mein Rajput shauryata ki gaathayein band hain. Har kile ki apni ek alag aur rochak kahani hai.</div>
+        <span class="tag">Heritage</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#FCE4EC">🐪</div>
+      <div class="card-body">
+        <div class="card-title">Desert Safari</div>
+        <div class="card-desc">Thar ke registaan mein oont ki sawari, sunset dekhna, raat ko taaaron tale tent mein so na — yeh anubhav zindagi bhar yaad rahega.</div>
+        <span class="tag tag-red">Adventure</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#E8F5E9">🎨</div>
+      <div class="card-body">
+        <div class="card-title">Haath ki Kaarigaree</div>
+        <div class="card-desc">Blue pottery, bandhej, block printing, miniature paintings, lehariya — yeh sab Rajasthan ki virasat ka ek rang-birangi hissa hain.</div>
+        <span class="tag tag-green">Art & Craft</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#E3F2FD">🍛</div>
+      <div class="card-body">
+        <div class="card-title">Lajawab Khaana</div>
+        <div class="card-desc">Dal Baati Churma, Laal Maas, Ker Sangri, Ghevar, Mawa Kachori — Rajasthani khaana ek alag hi swarg ka anubhav hai.</div>
+        <span class="tag tag-blue">Food</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#F3E5F5">🦁</div>
+      <div class="card-body">
+        <div class="card-title">Wildlife Safari</div>
+        <div class="card-desc">Ranthambore aur Sariska mein baagh ke darshan, Bharatpur mein 370+ prakar ke pakshi — prakriti premiyoin ke liye swarg.</div>
+        <span class="tag tag-purple">Wildlife</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#FFF8E1">🏯</div>
+      <div class="card-body">
+        <div class="card-title">Royal Palace Hotels</div>
+        <div class="card-desc">Purane mahlon mein rehnaa — Umaid Bhawan, Taj Lake Palace, Rambagh Palace — yahan rehna ek shaahi anubhav hai.</div>
+        <span class="tag">Luxury</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#E1F5FE">🕊️</div>
+      <div class="card-body">
+        <div class="card-title">Dharmik Sthal</div>
+        <div class="card-desc">Pushkar ka Brahma Mandir, Ajmer ki Dargah, Nathdwara, Ranakpur ke Jain Mandir — adhyatm ke liye ek poorn yatra.</div>
+        <span class="tag tag-green">Spiritual</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#FCE4EC">🎪</div>
+      <div class="card-body">
+        <div class="card-title">Rang-birangi Sanskriti</div>
+        <div class="card-desc">Ghoomar nritya, Manganiyar sangeet, Kathputli kala, Teej-Gangaur utsav — Rajasthan ki sanskriti jeevant aur dilchasp hai.</div>
+        <span class="tag tag-red">Culture</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="sec" style="padding-top:0">
+  <div class="quote-box">
+    <p>"Rajasthan ek aisa desh hai jahan har mitti mein itihas hai, har pathar mein kavita hai aur har rang mein ek jeevan basta hai."</p>
+    <span>— Rajasthani Kahawat</span>
+  </div>
+</div>
+
+<!-- TOP PLACES PREVIEW -->
+<div class="sec-alt">
+  <div class="sec">
+    <div class="sec-title">Pramukh Paryatan Sheher</div>
+    <div class="sec-sub">Rajasthan ke sabse mashoor sheher — ek jhalak</div>
+    <div class="gold-bar"></div>
+    <div class="grid3">
+      <div class="place-card">
+        <div class="place-img" style="background:#E3F2FD">🔵<div class="place-badge">Blue City</div></div>
+        <div class="place-body">
+          <div class="place-name">Jodhpur</div>
+          <div class="place-nick">"Neela Sheher"</div>
+          <div class="place-desc">Mehrangarh Kila, Umaid Bhawan Palace aur neele rang ke gharon ki wajah se mashoor Jodhpur ek yadgaar sheher hai.</div>
+          <ul class="place-list">
+            <li>Mehrangarh Kila — 5th century ka bhavy kila</li>
+            <li>Umaid Bhawan — duniya ke badon mahlon mein se ek</li>
+            <li>Sardar Market — rangeen baazar</li>
+          </ul>
+        </div>
+      </div>
+      <div class="place-card">
+        <div class="place-img" style="background:#FCE4EC">🌸<div class="place-badge">Pink City</div></div>
+        <div class="place-body">
+          <div class="place-name">Jaipur</div>
+          <div class="place-nick">"Gulaabi Sheher"</div>
+          <div class="place-desc">Rajasthan ki rajdhani — Hawa Mahal, Amber Fort, City Palace aur Jantar Mantar (UNESCO) se bhari hai.</div>
+          <ul class="place-list">
+            <li>Hawa Mahal — 953 jaalidar khidkiyon wala mahal</li>
+            <li>Amber Fort — pahadi par bana bhavy kila</li>
+            <li>Jantar Mantar — UNESCO World Heritage Site</li>
+          </ul>
+        </div>
+      </div>
+      <div class="place-card">
+        <div class="place-img" style="background:#E8F5E9">🏞️<div class="place-badge">Lake City</div></div>
+        <div class="place-body">
+          <div class="place-name">Udaipur</div>
+          <div class="place-nick">"Jheelon ka Sheher"</div>
+          <div class="place-desc">Sundar jheelon ke kinare basa, City Palace aur Lake Pichola ki wajah se Udaipur ko "Venice of the East" kaha jaata hai.</div>
+          <ul class="place-list">
+            <li>Lake Pichola — sundar manmohak jheel</li>
+            <li>City Palace — Rajasthan ka sabse bada mahal</li>
+            <li>Jag Mandir — paani ke beech mahal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="places.html"><button class="btn-gold">Saare Sthal Dekhein →</button></a>
+    </div>
+  </div>
+</div>
+
+<!-- BEST TIME -->
+<div class="sec">
+  <div class="sec-title">Aane ka Sabse Achha Samay</div>
+  <div class="sec-sub">Rajasthan aane se pehle yeh zaroor jaanein</div>
+  <div class="gold-bar"></div>
+  <div class="grid3">
+    <div class="card">
+      <div class="card-top" style="background:#E8F5E9">❄️</div>
+      <div class="card-body">
+        <div class="card-title">October – February (Sabse Achha)</div>
+        <div class="card-desc">Yeh Rajasthan aane ka sabse behtareen samay hai. Mausam thanda aur sukoon bhara hota hai. Pushkar Mela (November) aur Desert Festival (February) bhi isi samay hote hain. Temperature 8°C – 25°C rahta hai.</div>
+        <span class="tag tag-green">✓ Best Season</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#FFF8E1">🌸</div>
+      <div class="card-body">
+        <div class="card-title">March – June (Garm Mausam)</div>
+        <div class="card-desc">Garmi bahut zyada hoti hai — temperature 45°C tak pahunch sakta hai. Lekin budget paryatakoin ke liye yeh achha samay ho sakta hai kyunki bheed kam hoti hai aur hotel saste milte hain.</div>
+        <span class="tag">Moderate</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-top" style="background:#E3F2FD">🌧️</div>
+      <div class="card-body">
+        <div class="card-title">July – September (Barsaat)</div>
+        <div class="card-desc">Barish ka mausam Rajasthan ko ek alag hi tarah ka roop deta hai. Udaipur aur Mount Abu iss samay bahut khoobsurat lagte hain. Hara-bhara Rajasthan ek naya anubhav hai.</div>
+        <span class="tag tag-blue">Monsoon</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BANNER CTA -->
+<div class="banner-strip">
+  <h2>🎯 Abhi Tour Plan Karein!</h2>
+  <p>Rajasthan ki yatra ka sapna dekh rahe hain? Hamare experienced tour guides aapki poori yatra ko unforgettable banayenge. Group tours, family packages, honeymoon specials — sab kuch available hai!</p>
+  <a href="contact.html"><button class="btn-gold">📞 Free Consultation Lein</button></a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>🏰 Rajasthan Tourism</h4>
+      <p>Rajasthan ki anokhi virasat, rang-birangi sanskriti aur lajawab mehmaan-nawaazi ka anubhav lein. Padharo Mhare Des!</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="{% url 'index'%}">🏠 Home</a>
+      <a href="{% url 'about'%}">About</a> 
+      <a href="{% url 'places'%}">🗺️ Tourist Places</a>
+      <a href="{% url 'culture'%}">🎭 Culture & Heritage</a>
+      <a href="{% url 'contact'%}">📬 Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Pramukh Sheher</h4>
+      <a href="places.html">🔵 Jodhpur — Blue City</a>
+      <a href="places.html">🌸 Jaipur — Pink City</a>
+      <a href="places.html">🏞️ Udaipur — Lake City</a>
+      <a href="places.html">🌟 Jaisalmer — Golden City</a>
+      <a href="places.html">🐪 Pushkar — Holy City</a>
+    </div>
+    <div class="footer-col">
+      <h4>Sampark</h4>
+      <p>📍 Paryatan Bhawan, Jaipur</p>
+      <p>📞 0141-5110591</p>
+      <p>✉️ tourism@rajasthan.gov.in</p>
+      <p>⏰ Mon–Sat: 9am – 6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">🙏 Padharo Mhare Des — &copy; 2026 Rajasthan Tourism Department. Sabhi adhikar surakshit hain.</div>
+</footer>
+
+</body>
+</html>

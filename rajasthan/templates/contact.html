@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Rajasthan Tourism</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">🏰 Rajasthan Tourism<span>Padharo Mhare Des — पधारो म्हारे देस</span></div>
+ <div class="nav-links">
+      <h4>Quick Links</h4>
+      <a href="{% url 'index'%}">🏠 Home</a>
+      <a href="{% url 'about'%}">About</a> 
+      <a href="{% url 'places'%}">🗺️ Tourist Places</a>
+      <a href="{% url 'culture'%}">🎭 Culture & Heritage</a>
+      <a href="{% url 'contact'%}">📬 Contact Us</a>
+    </div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Humse Sampark Karein ✦</div>
+  <h1>📬 Sampark Karein<br><span>Get in Touch with Us</span></h1>
+  <p>Rajasthan ki yatra plan karne mein koi sahayta chahiye? Humare experienced team se sampark karein — hum aapki sapnon ki yatra ko haqeeqat mein badlenge!</p>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Helpline Seva</div></div>
+  <div class="stat"><div class="stat-n">5000+</div><div class="stat-l">Tours Organized</div></div>
+  <div class="stat"><div class="stat-n">98%</div><div class="stat-l">Customer Satisfaction</div></div>
+  <div class="stat"><div class="stat-n">15+</div><div class="stat-l">Saal ka Anubhav</div></div>
+  <div class="stat"><div class="stat-n">10</div><div class="stat-l">Bhashayein Supported</div></div>
+  <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Tour Guides</div></div>
+</div>
+
+<!-- CONTACT MAIN -->
+<div class="sec">
+  <div class="sec-title">Hamare Saath Sampark Karein</div>
+  <div class="sec-sub">Humari team aapki help ke liye hamesha taiyaar hai</div>
+  <div class="gold-bar"></div>
+
+  <div class="contact-grid">
+    <!-- LEFT: INFO -->
+    <div>
+      <div class="contact-info">
+        <div class="cinfo-card">
+          <div class="cinfo-icon">📍</div>
+          <div>
+            <div class="cinfo-label">Pramukh Karyaalay</div>
+            <div class="cinfo-val">Paryatan Bhawan, M.I. Road, Jaipur — 302001</div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">📞</div>
+          <div>
+            <div class="cinfo-label">Phone / Helpline</div>
+            <div class="cinfo-val"><a href="tel:01415110591">0141-5110591</a> | <a href="tel:01412744235">0141-2744235</a></div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">✉️</div>
+          <div>
+            <div class="cinfo-label">Email</div>
+            <div class="cinfo-val"><a href="mailto:tourism@rajasthan.gov.in">tourism@rajasthan.gov.in</a></div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">⏰</div>
+          <div>
+            <div class="cinfo-label">Karyaalay Samay</div>
+            <div class="cinfo-val">Somvaar – Shanivar: Subah 9am – Shaam 6pm</div>
+          </div>
+        </div>
+        <div class="cinfo-card">
+          <div class="cinfo-icon">🌐</div>
+          <div>
+            <div class="cinfo-label">Website</div>
+            <div class="cinfo-val"><a href="#">www.tourism.rajasthan.gov.in</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regional offices -->
+      <div style="margin-top:1.5rem">
+        <div class="highlight-box">
+          <h3>🏢 Regional Tourist Offices</h3>
+          <ul>
+            <li>Jodhpur: Station Road, Jodhpur — 0291-2545083</li>
+            <li>Udaipur: Fateh Memorial, Suraj Pol — 0294-2411535</li>
+            <li>Jaisalmer: Gaffur Khan Market — 02992-252406</li>
+            <li>Bikaner: Junagarh Fort Road — 0151-2226701</li>
+            <li>Ajmer: Near Railway Station — 0145-2627426</li>
+            <li>Pushkar: Near Brahma Temple — 0145-2772040</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Map placeholder -->
+      <div class="map-box">
+        <div class="map-icon">🗺️</div>
+        <p style="font-weight:bold;color:#7A1C2E;">Paryatan Bhawan, Jaipur</p>
+        <p>M.I. Road, Jaipur, Rajasthan 302001</p>
+        <p style="margin-top:8px;font-size:12px;">📍 Google Maps par dekhein: "Rajasthan Tourism Office Jaipur"</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="form-box">
+      <h3>📋 Tour Inquiry Form</h3>
+      <div class="frow">
+        <div class="fgroup">
+          <label class="flabel">Aapka Naam *</label>
+          <input type="text" class="finput" id="fname" placeholder="Poora naam likhein">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Phone Number *</label>
+          <input type="tel" class="finput" id="fphone" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label class="flabel">Email Address</label>
+          <input type="email" class="finput" id="femail" placeholder="aapka@email.com">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Aap Kahan Se Hain?</label>
+          <input type="text" class="finput" id="fcity" placeholder="Sheher / Rajya">
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Tour Type Chunein *</label>
+        <select class="finput" id="ftour">
+          <option value="">-- Tour Type Chunein --</option>
+          <option>🏯 Heritage & Forts Tour</option>
+          <option>🐪 Desert Safari Tour</option>
+          <option>🏞️ Lake City (Udaipur) Tour</option>
+          <option>🐯 Wildlife Safari Tour</option>
+          <option>🎭 Cultural & Festival Tour</option>
+          <option>🕊️ Pilgrimage / Dharmik Tour</option>
+          <option>👑 Royal Palace Experience</option>
+          <option>💑 Honeymoon Package</option>
+          <option>👨‍👩‍👧‍👦 Family Vacation Package</option>
+          <option>🎒 Budget Backpacker Tour</option>
+          <option>📸 Photography Tour</option>
+        </select>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label class="flabel">Kitne Log? *</label>
+          <select class="finput" id="fpax">
+            <option>1 Vyakti</option>
+            <option>2 Log (Couple)</option>
+            <option>3-5 Log</option>
+            <option>6-10 Log</option>
+            <option>11-20 Log (Group)</option>
+            <option>20+ Log (Bada Group)</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Kitne Din? *</label>
+          <select class="finput" id="fdays">
+            <option>1-2 Din</option>
+            <option>3-5 Din</option>
+            <option>6-8 Din</option>
+            <option>9-12 Din</option>
+            <option>12+ Din</option>
+          </select>
+        </div>
+      </div>
+      <div class="frow">
+        <div class="fgroup">
+          <label class="flabel">Aane Ki Taarikh</label>
+          <input type="date" class="finput" id="fdate">
+        </div>
+        <div class="fgroup">
+          <label class="flabel">Budget (Per Person)</label>
+          <select class="finput" id="fbudget">
+            <option>-- Budget Chunein --</option>
+            <option>₹5,000 – ₹10,000</option>
+            <option>₹10,000 – ₹20,000</option>
+            <option>₹20,000 – ₹40,000</option>
+            <option>₹40,000 – ₹80,000</option>
+            <option>₹80,000+ (Luxury)</option>
+          </select>
+        </div>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Aapka Sandesh / Vishesh Maang</label>
+        <textarea class="finput" id="fmsg" placeholder="Koi vishesh jagah dekhna chahte hain? Koi allergy? Koi zaroorat? Yahan likhein..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="submitForm()">🚀 Inquiry Bhejein — Bilkul Muft!</button>
+      <div class="ok-msg" id="ok-msg">
+        🎉 Shukriya! Aapki inquiry mil gayi. Hamare team ka ek expert 24 ghante ke andar aapko sampark karega. <strong>Padharo Mhare Des!</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOUR PACKAGES -->
+<div class="sec-alt">
+  <div class="sec">
+    <div class="sec-title">Hamare Tour Packages</div>
+    <div class="sec-sub">Har budget aur interest ke liye best packages</div>
+    <div class="gold-bar"></div>
+    <div class="grid3">
+      <div class="card">
+        <div class="card-top" style="background:#FFF3E0">🎒</div>
+        <div class="card-body">
+          <div class="card-title">Budget Explorer — 5 Din</div>
+          <div class="card-desc">Jaipur → Pushkar → Jodhpur ki yeh 5 din ki yatra budget mein best hai. Hostels, local transport aur desi khaane ka anubhav.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹8,000 – ₹12,000 per person</div>
+          <span class="tag">Budget Friendly</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top" style="background:#FCE4EC">👨‍👩‍👧‍👦</div>
+        <div class="card-body">
+          <div class="card-title">Family Golden Triangle — 8 Din</div>
+          <div class="card-desc">Jaipur → Ajmer → Pushkar → Jodhpur → Udaipur. Family ke liye best package — comfortable hotels, guided tours, har jagah ka acha khaana.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹18,000 – ₹28,000 per person</div>
+          <span class="tag tag-red">Family Special</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top" style="background:#E8F5E9">💑</div>
+        <div class="card-body">
+          <div class="card-title">Honeymoon Royal Package — 7 Din</div>
+          <div class="card-desc">Udaipur → Jodhpur → Jaisalmer — romantic jheel, palace hotels, desert camp. Couples ke liye specially designed. Private cab aur special meals included.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹35,000 – ₹60,000 per couple</div>
+          <span class="tag tag-green">Honeymoon Special</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top" style="background:#E3F2FD">🐯</div>
+        <div class="card-body">
+          <div class="card-title">Wildlife Safari Tour — 6 Din</div>
+          <div class="card-desc">Ranthambore → Bharatpur → Sariska. Tiger, panchi aur prakriti premiyoin ke liye yeh best package hai. Morning aur evening safaris included.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹22,000 – ₹35,000 per person</div>
+          <span class="tag tag-blue">Wildlife</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top" style="background:#FFF8E1">👑</div>
+        <div class="card-body">
+          <div class="card-title">Luxury Royal Experience — 10 Din</div>
+          <div class="card-desc">Palace hotels, private tours, elephant rides, gala dinners — yeh 10 din ka package ek shaahi anubhav deta hai. Umaid Bhawan, Taj Lake Palace stay included.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹1,20,000+ per person</div>
+          <span class="tag">Luxury</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top" style="background:#F3E5F5">🎭</div>
+        <div class="card-body">
+          <div class="card-title">Festival Special Tour — Flexible</div>
+          <div class="card-desc">Pushkar Mela, Desert Festival, Teej, Gangaur — jo bhi festival ho, uss samay ka special tour. Festival tickets, accommodation aur guided experience sab included.</div>
+          <div style="margin-top:10px;font-size:13px;color:#7A1C2E;font-weight:bold;">₹15,000 – ₹40,000 per person</div>
+          <span class="tag tag-purple">Festival Special</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec">
+  <div class="sec-title">Aam Sawaal (FAQ)</div>
+  <div class="sec-sub">Jo log aksar poochhte hain</div>
+  <div class="gold-bar"></div>
+  <div class="grid2">
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Rajasthan aane ka sabse achha samay kaunsa hai?</div>
+      <div class="card-desc" style="margin-top:8px">October se February sabse behtareen samay hai. Mausam thanda rehta hai (8°C – 25°C), sari jagah khuli rehti hain aur Pushkar Mela, Desert Festival bhi isi samay aata hai.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Rajasthan mein kitne din kaafi hain?</div>
+      <div class="card-desc" style="margin-top:8px">Minimum 7-10 din mein Jaipur, Jodhpur, Jaisalmer aur Udaipur cover ho sakta hai. Puri Rajasthan dekhni ho to 15-20 din chahiye. Wildlife include karni ho to aur zyada din add karen.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Kya Rajasthan solo travel ke liye safe hai?</div>
+      <div class="card-desc" style="margin-top:8px">Haan! Rajasthan solo travelers — especially women — ke liye comparatively safe hai. Akele travel karne wale aksar yahan ki mehmaan-nawaazi se hairan ho jaate hain. Popular tourist areas mein police bhi active rehti hai.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Budget travel mein kitna kharcha aata hai?</div>
+      <div class="card-desc" style="margin-top:8px">Budget mein ₹1,500 – ₹2,500 per day mein Rajasthan ghooma ja sakta hai jisme accommodation, khaana aur local transport sab shamil hai. Mid-range ke liye ₹4,000 – ₹8,000 per day budget rakhen.</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Rajasthan mein kaunsi bhasha mein baat karein?</div>
+      <div class="card-desc" style="margin-top:8px">Hindi sab jagah chalti hai. Tourist areas mein English bhi samajhi jaati hai. Thodi Rajasthani jaanein — "Khammaghani" (Namaste) aur "Padharo" (Welcome) log bahut pasand karte hain!</div>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <div class="card-title">❓ Kya Rajasthan mein winter mein bahut thandi padti hai?</div>
+      <div class="card-desc" style="margin-top:8px">December-January mein raaten kaafi thandi ho sakti hain (3°C – 8°C tak). Garama kapde zaroor laayein. Din mein mausam pleasantly cool rehta hai. Jaisalmer ke desert mein raaten particularly thandi hoti hain.</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="banner-strip">
+  <h2>🙏 Padharo Mhare Des!</h2>
+  <p>Rajasthan aapka intezaar kar raha hai. Aaj hi sampark karein aur apni sapnon ki yatra ka pehla qadam uthayen. Hamare experts aapki poori madad karenge — bilkul muft consultation ke saath!</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1rem">
+    <a href="tel:01415110591"><button class="btn-gold">📞 Abhi Call Karein</button></a>
+    <a href="mailto:tourism@rajasthan.gov.in"><button class="btn-outline">✉️ Email Bhejein</button></a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>🏰 Rajasthan Tourism</h4>
+      <p>Rajasthan ki anokhi virasat, rang-birangi sanskriti aur lajawab mehmaan-nawaazi ka anubhav lein.</p>
+    </div>
+   <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="{% url 'index'%}">🏠 Home</a>
+      <a href="{% url 'about'%}">About</a> 
+      <a href="{% url 'places'%}">🗺️ Tourist Places</a>
+      <a href="{% url 'culture'%}">🎭 Culture & Heritage</a>
+      <a href="{% url 'contact'%}">📬 Contact Us</a>
+    </div>
+    <div class="footer-col">
+      <h4>Pramukh Sheher</h4>
+      <a href="places.html">🔵 Jodhpur — Blue City</a>
+      <a href="places.html">🌸 Jaipur — Pink City</a>
+      <a href="places.html">🏞️ Udaipur — Lake City</a>
+      <a href="places.html">🌟 Jaisalmer — Golden City</a>
+      <a href="places.html">🐪 Pushkar — Holy City</a>
+    </div>
+    <div class="footer-col">
+      <h4>Sampark</h4>
+      <p>📍 Paryatan Bhawan, Jaipur</p>
+      <p>📞 0141-5110591</p>
+      <p>✉️ tourism@rajasthan.gov.in</p>
+      <p>⏰ Mon–Sat: 9am – 6pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">🙏 Padharo Mhare Des — © 2026 Rajasthan Tourism Department. Sabhi adhikar surakshit hain.</div>
+</footer>
+
+<script>
+function submitForm() {
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const tour = document.getElementById('ftour').value;
+  if (!name || !phone || !tour) {
+    alert('Kripya naam, phone aur tour type zaroor bharein!');
+    return;
+  }
+  document.getElementById('ok-msg').style.display = 'block';
+  document.querySelector('.submit-btn').disabled = true;
+  document.querySelector('.submit-btn').textContent = '✅ Inquiry Bhej Di Gayi!';
+  window.scrollTo(0, document.getElementById('ok-msg').offsetTop - 100);
+}
+</script>
+</body>
+</html>

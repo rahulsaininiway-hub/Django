@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield | About Us</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:    #030a0f;
+      --card:  #071520;
+      --border:#0ff3;
+      --cyan:  #00ffe7;
+      --blue:  #0077ff;
+      --red:   #ff003c;
+      --text:  #c8e6f5;
+      --dim:   #4a7a96;
+      --glow:  0 0 16px #00ffe799;
+    }
+
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: #030a0fcc; border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .logo { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--cyan); letter-spacing: 3px; text-shadow: var(--glow); }
+    .logo span { color: var(--red); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a { color: var(--dim); font-size: 0.95rem; text-decoration: none; font-family: 'Share Tech Mono', monospace; letter-spacing: 1px; transition: color 0.2s; }
+    nav ul a:hover, nav ul a.active { color: var(--cyan); text-shadow: var(--glow); }
+
+    /* ─── ABOUT HERO ─── */
+    .about-hero {
+      height: 100vh; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 0 10vw;
+    }
+    .circuit-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: radial-gradient(circle at 20% 50%, #00ffe710 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #0077ff08 0%, transparent 50%);
+    }
+    .about-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; width: 100%; max-width: 1100px;
+    }
+    .eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--red); letter-spacing: 4px; display: block; margin-bottom: 14px; }
+    .about-text h1 { font-family: 'Orbitron', sans-serif; font-size: clamp(1.8rem, 4vw, 3rem); color: #fff; margin-bottom: 20px; line-height: 1.2; }
+    .about-text h1 span { color: var(--cyan); }
+    .about-text p { color: var(--dim); font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; }
+
+    /* Terminal block */
+    .terminal {
+      background: #000d18; border: 1px solid var(--cyan); border-radius: 4px;
+      padding: 24px 28px; font-family: 'Share Tech Mono', monospace; font-size: 0.85rem;
+    }
+    .terminal-header { display: flex; gap: 8px; margin-bottom: 20px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff003c; } .dot.y { background: #ffcc00; } .dot.g { background: #00ff88; }
+    .line { margin-bottom: 8px; }
+    .prompt { color: var(--cyan); }
+    .val { color: #00ff88; }
+    .comment { color: var(--dim); }
+
+    /* TEAM */
+    .team-section {
+      min-height: 100vh; padding: 100px 48px;
+      display: flex; flex-direction: column; align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .section-head { text-align: center; margin-bottom: 60px; }
+    .section-head h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: #fff; margin-bottom: 10px; }
+    .section-head p { color: var(--dim); }
+
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; width: 100%; max-width: 1000px; }
+    .member {
+      background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 36px 24px; text-align: center; transition: border-color 0.3s, transform 0.3s;
+    }
+    .member:hover { border-color: var(--cyan); transform: translateY(-4px); }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--blue));
+      margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .member h3 { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: #fff; margin-bottom: 6px; }
+    .member .role { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--cyan); margin-bottom: 10px; display: block; }
+    .member p { color: var(--dim); font-size: 0.88rem; }
+
+    /* VALUES */
+    .values {
+      padding: 80px 48px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .val-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); width: 100%; max-width: 900px; }
+    .val-item { background: var(--bg); padding: 40px 32px; }
+    .val-num { font-family: 'Orbitron', sans-serif; font-size: 3rem; color: var(--cyan); opacity: 0.25; display: block; }
+    .val-item h3 { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; color: #fff; margin-bottom: 8px; }
+    .val-item p { color: var(--dim); font-size: 0.9rem; line-height: 1.6; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 48px; text-align: center; font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; color: var(--dim); }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cyber<span>Shield</span></div>
+     <ul>
+      <li><a href="{% url 'index'%}">[ HOME ]</a></li>
+      <li><a href="{% url 'about'%}" class="active">[ ABOUT ]</a></li>
+      <li><a href="{% url 'Services'%}">[ SERVICES ]</a></li>
+      <li><a href="{% url 'contact'%}">[ CONTACT ]</a></li>
+    </ul>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="circuit-bg"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="eyebrow">&gt; WHO_WE_ARE.exe</span>
+        <h1>India's #1<br><span>Cyber Security</span><br>Company</h1>
+        <p>CyberShield ki sthapna 2014 mein hui thi ek simple mission ke saath — har Indian business aur individual ko world-class cyber protection dena.</p>
+        <p>Hamari team mein ex-government security experts, certified ethical hackers, aur AI-driven threat analysts hain jo 24/7 aapki digital life ko shield karte hain.</p>
+      </div>
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        </div>
+        <div class="line"><span class="prompt">$ </span>whoami</div>
+        <div class="line val">CyberShield_India</div>
+        <div class="line"><span class="prompt">$ </span>cat profile.json</div>
+        <div class="line comment">// Company Profile</div>
+        <div class="line">&nbsp;Founded: <span class="val">2014</span></div>
+        <div class="line">&nbsp;Headquarters: <span class="val">Bengaluru, India</span></div>
+        <div class="line">&nbsp;Team Size: <span class="val">120+ Experts</span></div>
+        <div class="line">&nbsp;Clients Protected: <span class="val">500+</span></div>
+        <div class="line">&nbsp;Threat DB Updated: <span class="val">Every 3 sec</span></div>
+        <div class="line"><span class="prompt">$ </span>status: <span class="val">ONLINE ▮</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="section-head">
+      <span class="eyebrow" style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--red);letter-spacing:4px;display:block;margin-bottom:12px;">&gt; THE_TEAM</span>
+      <h2>Hamare Experts</h2>
+      <p>India ke best cyber warriors ek chhat ke neeche.</p>
+    </div>
+    <div class="team-grid">
+      <div class="member"><div class="avatar">👨‍💻</div><h3>Arjun Sharma</h3><span class="role">CEO & Founder</span><p>15+ saal ka cyber security experience. Ex-CERT-In analyst.</p></div>
+      <div class="member"><div class="avatar">👩‍💻</div><h3>Priya Nair</h3><span class="role">Head of Threat Intel</span><p>AI-driven threat detection mein specialist. IIT Madras alumna.</p></div>
+      <div class="member"><div class="avatar">🧑‍💻</div><h3>Rahul Verma</h3><span class="role">Lead Ethical Hacker</span><p>CEH, OSCP certified. 300+ pentesting engagements completed.</p></div>
+      <div class="member"><div class="avatar">👩‍🔬</div><h3>Sneha Kapoor</h3><span class="role">Cloud Security Architect</span><p>AWS & Azure security stack expert. Builds zero-trust frameworks.</p></div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values">
+    <div class="section-head" style="margin-bottom:40px;">
+      <span class="eyebrow" style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:var(--red);letter-spacing:4px;display:block;margin-bottom:12px;">&gt; OUR_VALUES</span>
+      <h2 style="font-family:'Orbitron',sans-serif;font-size:2rem;color:#fff;">Hamare Principles</h2>
+    </div>
+    <div class="val-grid">
+      <div class="val-item"><span class="val-num">01</span><h3>TRUST</h3><p>Client ka trust hamara sabse bada asset hai. Poori transparency ke saath kaam karte hain.</p></div>
+      <div class="val-item"><span class="val-num">02</span><h3>PRECISION</h3><p>Har threat ko carefully identify karte hain — koi false positive nahi, koi miss nahi.</p></div>
+      <div class="val-item"><span class="val-num">03</span><h3>SPEED</h3><p>Attack detect hone ke 15 minute ke andar response dena hamara SLA hai.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberShield India &nbsp;|&nbsp;
+    <a href="{% url 'index'%}">[ HOME ]</a><a href="{% url 'about'%}">[ ABOUT ]</a><a href="{% url 'Services'%}" class="active">[ SERVICES ]</a><a href="{% url 'contact'%}">[ CONTACT ]</a>
+    </footer>
+
+</body>
+</html>

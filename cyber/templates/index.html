@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberShield | Home</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;500;700&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #030a0f;
+      --card:     #071520;
+      --border:   #0ff3;
+      --cyan:     #00ffe7;
+      --blue:     #0077ff;
+      --red:      #ff003c;
+      --text:     #c8e6f5;
+      --dim:      #4a7a96;
+      --glow:     0 0 16px #00ffe799;
+    }
+
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'Rajdhani', sans-serif; scroll-behavior: smooth; }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px; height: 64px;
+      background: #030a0fcc; border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .logo { font-family: 'Orbitron', sans-serif; font-size: 1.4rem; color: var(--cyan); letter-spacing: 3px; text-shadow: var(--glow); }
+    .logo span { color: var(--red); }
+    nav ul { list-style: none; display: flex; gap: 32px; }
+    nav ul a {
+      color: var(--dim); font-size: 0.95rem; text-decoration: none;
+      font-family: 'Share Tech Mono', monospace; letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    nav ul a:hover, nav ul a.active { color: var(--cyan); text-shadow: var(--glow); }
+
+    /* ─── HERO (100vh) ─── */
+    .hero {
+      height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; overflow: hidden; text-align: center;
+      padding: 0 24px;
+    }
+    .grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPulse 6s ease-in-out infinite;
+    }
+    @keyframes gridPulse { 0%,100%{opacity:.3} 50%{opacity:.7} }
+
+    .scanline {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background: repeating-linear-gradient(0deg, transparent, transparent 3px, #00ffe704 4px);
+    }
+    .hero-content { position: relative; z-index: 2; }
+
+    .tag {
+      display: inline-block; font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem; color: var(--cyan); border: 1px solid var(--cyan);
+      padding: 4px 14px; letter-spacing: 3px; margin-bottom: 24px;
+      animation: blink 1.4s step-end infinite;
+    }
+    @keyframes blink { 50%{opacity:.3} }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900; line-height: 1.1; margin-bottom: 20px;
+      text-shadow: 0 0 40px #00ffe755;
+    }
+    h1 span { color: var(--cyan); }
+    .sub {
+      font-size: 1.15rem; color: var(--dim); max-width: 560px;
+      margin: 0 auto 36px; line-height: 1.6; font-weight: 300;
+    }
+    .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 13px 32px; border-radius: 2px; font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem; letter-spacing: 2px; cursor: pointer; text-decoration: none;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: var(--cyan); color: #030a0f; border: none;
+      box-shadow: var(--glow);
+    }
+    .btn-primary:hover { background: #fff; box-shadow: 0 0 24px #fff8; }
+    .btn-outline {
+      background: transparent; color: var(--cyan); border: 1px solid var(--cyan);
+    }
+    .btn-outline:hover { background: #00ffe715; }
+
+    /* ─── STATS STRIP ─── */
+    .stats {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 0;
+      border-top: 1px solid var(--border); z-index: 2;
+    }
+    .stat-item {
+      flex: 1; max-width: 220px; padding: 20px 24px;
+      border-right: 1px solid var(--border); text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--cyan); display: block; }
+    .stat-label { font-size: 0.8rem; color: var(--dim); letter-spacing: 1px; }
+
+    /* ─── SERVICES ─── */
+    .services {
+      min-height: 100vh; padding: 100px 48px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .section-head { text-align: center; margin-bottom: 60px; }
+    .eyebrow { font-family: 'Share Tech Mono', monospace; font-size: 0.75rem; color: var(--red); letter-spacing: 4px; display: block; margin-bottom: 12px; }
+    .section-head h2 { font-family: 'Orbitron', sans-serif; font-size: 2rem; color: #fff; }
+    .section-head p { color: var(--dim); margin-top: 10px; font-size: 1rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; width: 100%; max-width: 1100px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 36px 28px; border-radius: 4px; position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--cyan); }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .card:hover::before { opacity: 1; }
+    .card-icon { font-size: 2.4rem; margin-bottom: 16px; display: block; }
+    .card h3 { font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--cyan); margin-bottom: 10px; }
+    .card p { color: var(--dim); font-size: 0.95rem; line-height: 1.6; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 48px;
+      text-align: center; font-family: 'Share Tech Mono', monospace;
+      font-size: 0.78rem; color: var(--dim);
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Cyber<span>Shield</span></div>
+    <ul>
+      <li><a href="{% url 'index'%}" class="active">[ HOME ]</a></li>
+      <li><a href="{% url 'about'%}">[ ABOUT ]</a></li>
+      <li><a href="{% url 'Services'%}">[ SERVICES ]</a></li>
+      <li><a href="{% url 'contact'%}">[ CONTACT ]</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="grid-bg"></div>
+    <div class="scanline"></div>
+    <div class="hero-content">
+      <span class="tag">// SYSTEM ONLINE //</span>
+      <h1>Apni Digital<br>Duniya Ko <span>Secure</span> Karo</h1>
+      <p class="sub">CyberShield — India ka sabse trusted cyber security platform. Apne data, network, aur identity ki poori suraksha hamare saath.</p>
+      <div class="btn-group">
+        <a href="services.html" class="btn btn-primary">SERVICES DEKHO</a>
+        <a href="contact.html" class="btn btn-outline">CONTACT KARO</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">CLIENTS PROTECTED</span></div>
+      <div class="stat-item"><span class="stat-num">99.9%</span><span class="stat-label">UPTIME GUARANTEE</span></div>
+      <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">MONITORING</span></div>
+      <div class="stat-item"><span class="stat-num">10yr</span><span class="stat-label">EXPERIENCE</span></div>
+    </div>
+  </section>
+
+  <!-- SERVICES PREVIEW -->
+  <section class="services">
+    <div class="section-head">
+      <span class="eyebrow">&gt; OUR CORE SERVICES</span>
+      <h2>Hum Kya Karte Hain</h2>
+      <p>Enterprise-grade protection, every level pe.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="card-icon">🛡️</span><h3>Network Security</h3><p>Firewall, intrusion detection aur real-time threat monitoring se aapka network safe rahega.</p></div>
+      <div class="card"><span class="card-icon">🔐</span><h3>Data Encryption</h3><p>Military-grade AES-256 encryption — aapka data koi bhi padhne mein asahar rahega.</p></div>
+      <div class="card"><span class="card-icon">🕵️</span><h3>Ethical Hacking</h3><p>Certified ethical hackers se apne system ki vulnerability test karwao, pehle koi exploit kare.</p></div>
+      <div class="card"><span class="card-icon">☁️</span><h3>Cloud Security</h3><p>AWS, Azure, GCP — sabhi cloud environments ke liye dedicated security architecture.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 CyberShield India &nbsp;|&nbsp;
+    <a href="{% url 'index'%}">[ HOME ]</a><a href="{% url 'about'%}">[ ABOUT ]</a><a href="{% url 'Services'%}" class="active">[ SERVICES ]</a><a href="{% url 'contact'%}">[ CONTACT ]</a>
+    </footer>
+
+</body>
+</html>
